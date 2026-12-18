@@ -1,0 +1,80 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#f9f9ff",
+        "surface-dim": "#cfdaf2",
+        "surface-bright": "#f9f9ff",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f0f3ff",
+        "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff",
+        "surface-container-highest": "#d8e3fb",
+        "on-surface": "#111c2d",
+        "on-surface-variant": "#424656",
+        "inverse-surface": "#263143",
+        "inverse-on-surface": "#ecf1ff",
+        "outline": "#727687",
+        "outline-variant": "#c2c6d8",
+        "surface-tint": "#0054d6",
+        "primary": "#0050cb",
+        "on-primary": "#ffffff",
+        "primary-container": "#0066ff",
+        "on-primary-container": "#f8f7ff",
+        "inverse-primary": "#b3c5ff",
+        "secondary": "#006398",
+        "on-secondary": "#ffffff",
+        "secondary-container": "#5bb8fe",
+        "on-secondary-container": "#00476e",
+        "tertiary": "#b70011",
+        "on-tertiary": "#ffffff",
+        "tertiary-container": "#dc2626",
+        "on-tertiary-container": "#fff6f5",
+        "error": "#ba1a1a",
+        "on-error": "#ffffff",
+        "error-container": "#ffdad6",
+        "on-error-container": "#93000a",
+        "primary-fixed": "#dae1ff",
+        "primary-fixed-dim": "#b3c5ff",
+        "on-primary-fixed": "#001849",
+        "on-primary-fixed-variant": "#003fa4",
+        "secondary-fixed": "#cce5ff",
+        "secondary-fixed-dim": "#93ccff",
+        "on-secondary-fixed": "#001d31",
+        "on-secondary-fixed-variant": "#004b73",
+        "tertiary-fixed": "#ffdad6",
+        "tertiary-fixed-dim": "#ffb4ab",
+        "on-tertiary-fixed": "#410002",
+        "on-tertiary-fixed-variant": "#93000b",
+        "background": "#f9f9ff",
+        "on-background": "#111c2d",
+        "surface-variant": "#d8e3fb",
+        "warning": "#d97706",
+        "success": "#16a34a"
+      },
+      fontFamily: {
+        headline: ["Geist", "system-ui", "sans-serif"],
+        display: ["Geist", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "sans-serif"],
+        label: ["Geist", "system-ui", "sans-serif"]
+      },
+      animation: {
+        "border-beam": "border-beam calc(var(--duration)*1s) infinite linear",
+      },
+      keyframes: {
+        "border-beam": {
+          "100%": {
+            "offset-distance": "100%",
+          },
+        },
+      }
+    },
+  },
+  plugins: [],
+}

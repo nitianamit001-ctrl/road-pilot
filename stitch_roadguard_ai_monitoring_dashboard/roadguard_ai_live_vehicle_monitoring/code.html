@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#001849","secondary-fixed-dim":"#93ccff","surface-container-lowest":"#ffffff","tertiary-container":"#dc2626","on-secondary-fixed-variant":"#004b73","on-primary-fixed-variant":"#003fa4","outline":"#727687","surface-container-highest":"#d8e3fb","on-error-container":"#93000a","tertiary-fixed":"#ffdad6","on-tertiary-fixed":"#410002","outline-variant":"#c2c6d8","secondary":"#006398","error":"#ba1a1a","inverse-surface":"#263143","on-error":"#ffffff","on-background":"#111c2d","surface-variant":"#d8e3fb","surface-dim":"#cfdaf2","on-primary-container":"#f8f7ff","surface-container":"#e7eeff","secondary-container":"#5bb8fe","on-surface":"#111c2d","surface-bright":"#f9f9ff","surface-container-high":"#dee8ff","surface-tint":"#0054d6","on-tertiary":"#ffffff","on-primary":"#ffffff","primary-fixed-dim":"#b3c5ff","on-tertiary-container":"#fff6f5","on-secondary-container":"#00476e","on-secondary":"#ffffff","inverse-on-surface":"#ecf1ff","primary-container":"#0066ff","surface-container-low":"#f0f3ff","on-surface-variant":"#424656","secondary-fixed":"#cce5ff","tertiary":"#b70011","error-container":"#ffdad6","surface":"#f9f9ff","on-secondary-fixed":"#001d31","on-tertiary-fixed-variant":"#93000b","primary-fixed":"#dae1ff","primary":"#0050cb","inverse-primary":"#b3c5ff","background":"#f9f9ff","tertiary-fixed-dim":"#ffb4ab"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{},fontFamily:{headline:["Geist"],display:["Geist"],body:["Inter"],label:["Geist"]},fontSize:{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-6 flex items-center justify-between border-b border-surface-container-low"><div class="flex items-center gap-3"><img alt="A production-ready favicon and app icon for 'RoadGuard AI' intelligent road monitoring platform. A clean, recognizable, minimalist emblem featuring a high-tech stylized shield fused with a glowing road path vector or GPS telemetry pulse. Full-bleed background with a sleek deep obsidian-navy and electric blue gradient (#0050cb to #070d19) filling the entire canvas edge-to-edge with no rounded borders, no squircle container, and no margins. The central motif is rendered in crisp vibrant cobalt blue, cyan, and subtle neon pulse accents. Vector graphic clarity, high optical contrast, modern tech precision, SVG aesthetic." class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XpOZ5FUTZ3L4OYVY48t4ln1QVXauRdj0dPhq2cFWAXgyYH31z_LuZk3Hip_z27IUbZbxcTKIwxBrrk-bo_JGx49wGWW8x-Bt2dxbJ6UrDXhfth8O4O3d2UAUAEW3VFxIhpTKvMMG9uirm3Pl5BDgBDZJjUnjnwH9TuUx9XcCvboW67JIW0tlAllUu6v02FA19_M7WlKnJm46bm7_4sxsVAnM8BfpaZyAotl8jSEkd4dgng71eATkqhLQ"/><div class="flex flex-col"><span class="text-sm font-headline font-bold tracking-tight text-on-surface">RoadGuard AI</span><span class="text-[10px] font-label font-semibold text-primary uppercase tracking-wider">v2.4 Telemetry</span></div></div><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-primary-fixed text-on-primary-fixed">CORE</span></div><nav class="flex flex-col gap-1 p-4" data-active-classes="bg-primary-container text-on-primary font-medium rounded-lg shadow-sm"><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2 transition-colors bg-primary-container text-on-primary font-medium rounded-lg shadow-sm" data-path="live-monitoring" href="#"><span class="material-symbols-outlined text-[20px]">videocam</span><span>Live Monitoring</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="pothole-map" href="#"><span class="material-symbols-outlined text-[20px]">map</span><span>Pothole Map</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="ai-analytics" href="#"><span class="material-symbols-outlined text-[20px]">query_stats</span><span>AI Analytics</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="road-health" href="#"><span class="material-symbols-outlined text-[20px]">health_and_safety</span><span>Road Health</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="detection-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>Detection History</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="devices" href="#"><span class="material-symbols-outlined text-[20px]">sensors</span><span>Devices</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">summarize</span><span>Reports</span></a><a class="flex items-center gap-3 px-3 py-2 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors rounded-lg" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="p-4"><div class="p-3.5 bg-surface-container-low rounded-lg border border-surface-container"><div class="flex items-center justify-between mb-2"><span class="text-[11px] font-headline font-bold text-on-surface tracking-wider uppercase">Sensor Mesh</span><span class="text-[11px] font-headline font-semibold text-secondary tabular-nums">99.8%</span></div><div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mb-3"><div class="h-full bg-primary rounded-full" style="width: 99.8%"></div></div><div class="flex items-center justify-between text-[11px] font-body text-on-surface-variant"><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Nodes: <strong class="text-on-surface font-headline font-medium">1,482</strong></span></div><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span><span>Latency: <strong class="text-on-surface font-headline font-medium">18ms</strong></span></div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8 border-b border-surface-container-low"><div class="flex items-center gap-4 flex-1 max-w-lg"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant text-sm rounded-lg pl-9 pr-4 py-2 border-0 focus:ring-2 focus:ring-primary focus:outline-none transition-all" placeholder="Search camera node, telemetry ID, vehicle..." type="text"/></div></div><div class="flex items-center gap-5"><div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-lg"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="text-xs font-headline font-semibold text-on-surface tracking-wide uppercase">System Online</span></div><div class="px-2.5 py-1 bg-surface-container text-on-secondary-container rounded text-xs font-headline font-medium tracking-wide uppercase">Demo Mode (Simulated)</div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-headline text-xs font-semibold tabular-nums tracking-wider"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span><span>14:42:10 UTC</span></div><button class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-tertiary text-on-tertiary text-[10px] font-headline font-bold flex items-center justify-center">4</span></button><div class="h-6 w-px bg-surface-container"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="text-xs font-headline font-semibold text-on-surface leading-tight">Senior Fleet Engineer</span><span class="text-[11px] font-body text-on-surface-variant leading-tight">Operational Oversight</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-6 lg:p-8 flex flex-col gap-6">
+<!-- Sub-Header Toolbar (Compact & Mission Control) -->
+<section class="bg-surface-container-lowest p-4 lg:p-5 rounded-xl shadow-sm flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</span>
+<h1 class="text-xl lg:text-2xl font-headline font-bold text-on-surface tracking-tight">Live Monitoring</h1>
+<span class="px-2 py-0.5 rounded text-[11px] font-label font-bold bg-primary-fixed text-on-primary-fixed uppercase tracking-wider">Edge-Node v2.4</span>
+</div>
+<p class="text-xs lg:text-sm font-body text-on-surface-variant">Real-time vehicle telemetry stream &amp; onboard TFLite Micro edge classifier.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 w-full xl:w-auto justify-start xl:justify-end">
+<!-- Vehicle Selector -->
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded-lg">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">directions_car</span>
+<select class="bg-transparent text-xs font-headline font-semibold text-on-surface focus:outline-none cursor-pointer pr-1" id="vehicleSelector">
+<option selected="">Unit-ESP32-A4 (Ford Transit #04)</option>
+<option>Unit-ESP32-B2 (Mercedes Sprinter #11)</option>
+<option>Unit-ESP32-C9 (Volvo FE Fleet #02)</option>
+</select>
+</div>
+<!-- Mode Indicator Badge -->
+<div class="px-2.5 py-1 bg-surface-container text-secondary font-headline text-xs font-semibold uppercase tracking-wider rounded-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">model_training</span>
+<span>DEMO MODE (SIMULATED)</span>
+</div>
+<!-- ESP32 Link Status -->
+<div class="hidden 2xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container-low text-on-surface rounded-lg text-xs font-headline font-medium tabular-nums">
+<span class="material-symbols-outlined text-[16px] text-primary">router</span>
+<span>ESP32: 100 Hz MPU6050</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">RSSI -58 dBm</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-semibold">12ms</span>
+</div>
+<!-- Stream Controls -->
+<div class="flex items-center gap-1.5">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-container text-on-primary text-xs font-headline font-semibold rounded-lg shadow-sm hover:opacity-95 transition-all" id="streamToggleBtn">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-surface-container-lowest opacity-80" id="streamPing"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-surface-container-lowest"></span>
+</span>
+<span id="streamStatusText">Streaming</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-headline font-medium rounded-lg transition-colors" id="pauseToggleBtn">
+<span class="material-symbols-outlined text-[16px]">pause</span>
+<span>Pause</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-headline font-medium rounded-lg transition-colors" id="resetBufferBtn" title="Flush ring buffer">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Reset</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Top Row: AI Detection Hero Card & 4 Live Telemetry Cards -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+<!-- Hero Classification Card (Span 5 cols) -->
+<div class="xl:col-span-5 bg-surface-container-lowest rounded-xl p-5 lg:p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-44 h-44 bg-error-container/40 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<!-- Header Meta -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-label font-bold text-on-surface-variant uppercase tracking-wider">AI EDGE CLASSIFICATION</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-semibold bg-surface-container text-on-surface-variant">TFLite Micro v1.4</span>
+</div>
+<span class="text-[11px] font-headline font-medium text-on-surface-variant tabular-nums" id="heroDetectionTime">14:42:08.4 UTC (0.8s ago)</span>
+</div>
+<!-- Primary Classification Callout -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-error-container/30 mb-5">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container text-on-tertiary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" id="detectionIcon">warning</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-xl font-headline font-bold text-error tracking-tight" id="detectedClassTitle">POTHOLE DETECTED</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-error text-on-error uppercase" id="severityTag">CRITICAL IMPACT</span>
+</div>
+<span class="text-xs font-body font-medium text-on-error-container mt-1" id="severitySubtitle">Class 2 Vertical Impact (Depth: ~4.8cm • Transverse)</span>
+</div>
+</div>
+<!-- Confidence Dial / Progress Display -->
+<div class="grid grid-cols-2 gap-4 py-2">
+<div class="p-3.5 bg-surface-container-low rounded-lg flex items-center gap-3">
+<div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-14 h-14 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" id="confidenceCircle" stroke="currentColor" stroke-dasharray="97.4, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute text-[12px] font-headline font-bold text-on-surface tabular-nums" id="confidenceValueText">97.4%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">Model Confidence</span>
+<span class="text-xs font-headline font-bold text-error" id="confidenceRating">High Certainty</span>
+<span class="text-[10px] font-body text-on-surface-variant">128-sample FFT tensor</span>
+</div>
+</div>
+<div class="p-3.5 bg-surface-container-low rounded-lg flex flex-col justify-center">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">Peak Vertical Shock</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="text-2xl font-headline font-bold text-error tabular-nums" id="heroPeakZ">2.84</span>
+<span class="text-xs font-label font-semibold text-error">G</span>
+</div>
+<span class="text-[10px] font-body text-on-surface-variant">Duration: 42ms impulse window</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Vectors Footer -->
+<div class="mt-4 pt-3 bg-surface-container-low/70 px-3.5 py-2.5 rounded-lg flex items-center justify-between text-xs font-headline text-on-surface tabular-nums">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">speed</span>
+<span class="text-on-surface-variant">Velocity:</span>
+<span class="font-bold" id="heroVelocity">48.2 km/h</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">my_location</span>
+<span class="text-on-surface-variant">GPS:</span>
+<span class="font-semibold text-[11px]" id="heroCoordinates">37.7749° N, 122.4194° W</span>
+<span class="text-[10px] font-bold text-secondary-container bg-surface-container px-1 rounded">14 SAT</span>
+</div>
+</div>
+</div>
+<!-- Live Telemetry 4-Card Strip (Span 7 cols) -->
+<div class="xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Card 1: Speed -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-label font-bold text-on-surface-variant uppercase tracking-wider">Vehicle Speed</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="my-3">
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl font-headline font-bold text-on-surface tabular-nums" id="metricSpeed">48.2</span>
+<span class="text-sm font-label font-semibold text-on-surface-variant">km/h</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" id="speedBar" style="width: 48.2%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-body text-on-surface-variant">
+<span>±0.4 km/h variance</span>
+<span class="font-semibold text-secondary">Nominal Cruising</span>
+</div>
+</div>
+<!-- Card 2: Vibration RMS -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-label font-bold text-on-surface-variant uppercase tracking-wider">Vibration RMS</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label font-bold bg-error-container text-on-error-container uppercase" id="rmsAlertBadge">Critical</span>
+</div>
+<div class="my-3">
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl font-headline font-bold text-error tabular-nums" id="metricRms">3.42</span>
+<span class="text-sm font-label font-semibold text-on-surface-variant">m/s²</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2.5 overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 35%;"></div>
+<div class="bg-primary-container h-full" style="width: 30%;"></div>
+<div class="bg-error h-full" style="width: 35%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-body text-on-surface-variant">
+<span>Threshold 3.0 m/s²</span>
+<span class="font-semibold text-error" id="rmsThresholdText">Exceedance +14%</span>
+</div>
+</div>
+<!-- Card 3: MPU6050 Sensor -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-label font-bold text-on-surface-variant uppercase tracking-wider">MPU6050 Sensor</span>
+<span class="text-[10px] font-label font-bold px-1.5 py-0.5 rounded bg-surface-container text-primary">I2C FastMode</span>
+</div>
+<div class="my-3">
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl font-headline font-bold text-on-surface tabular-nums">100</span>
+<span class="text-sm font-label font-semibold text-on-surface-variant">Hz Active</span>
+</div>
+<div class="flex items-center gap-2 mt-2.5 text-[11px] font-body text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>DMP Buffer: 96/1024 Bytes (Sync OK)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-body text-on-surface-variant">
+<span>±4G Accelerometer</span>
+<span class="font-semibold text-on-surface">±500°/s Gyro</span>
+</div>
+</div>
+<!-- Card 4: Inference Latency -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-label font-bold text-on-surface-variant uppercase tracking-wider">AI Inference Latency</span>
+<span class="text-[10px] font-label font-bold px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">INT8 QUANT</span>
+</div>
+<div class="my-3">
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl font-headline font-bold text-on-surface tabular-nums" id="metricLatency">4.12</span>
+<span class="text-sm font-label font-semibold text-on-surface-variant">ms</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 28%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-body text-on-surface-variant">
+<span>Xtensa LX7 @ 240MHz</span>
+<span class="font-semibold text-secondary">Budget 20ms Max</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Section: Dual Sensor Waveform Graphs (Side-by-Side) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Graph: MPU6050 Accelerometer Waveform -->
+<div class="bg-surface-container-lowest rounded-xl p-5 lg:p-6 shadow-sm flex flex-col justify-between">
+<div>
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">ssid_chart</span>
+<h2 class="text-sm lg:text-base font-headline font-bold text-on-surface">MPU6050 Accelerometer (3-Axis Waveform)</h2>
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-surface-container text-on-surface-variant uppercase">±4G Range</span>
+</div>
+<div class="flex items-center gap-3 text-xs font-headline tabular-nums">
+<span class="flex items-center gap-1 font-semibold text-secondary"><span class="w-2 h-2 rounded-full bg-secondary"></span>X: <span id="valX">0.12 g</span></span>
+<span class="flex items-center gap-1 font-semibold text-secondary-container"><span class="w-2 h-2 rounded-full bg-secondary-container"></span>Y: <span id="valY">-0.08 g</span></span>
+<span class="flex items-center gap-1 font-bold text-error px-1.5 py-0.5 rounded bg-error-container/40"><span class="w-2 h-2 rounded-full bg-error"></span>Z: <span id="valZ">1.84 g</span></span>
+</div>
+</div>
+<!-- Waveform Plot Container -->
+<div class="relative w-full h-56 bg-surface-container-low rounded-lg p-2 overflow-hidden flex flex-col justify-between">
+<!-- Background Grid lines -->
+<div class="absolute inset-0 grid grid-rows-4 grid-cols-6 pointer-events-none opacity-40">
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div></div>
+</div>
+<!-- SVG Waveforms -->
+<svg class="w-full h-full relative z-10" preserveaspectratio="none" viewbox="0 0 500 200">
+<!-- Baseline 0G reference line -->
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0" x2="500" y1="100" y2="100"></line>
+<!-- Upper shock threshold line -->
+<line class="text-error/40" stroke="currentColor" stroke-dasharray="4,4" stroke-width="1" x1="0" x2="500" y1="40" y2="40"></line>
+<!-- X-Axis Waveform (Emerald / Teal-Green) -->
+<path d="M0,98 Q30,95 60,102 T120,99 T180,103 T240,97 T280,108 T320,93 T360,102 T420,99 T500,100" fill="none" id="pathAccelX" stroke="#006398" stroke-width="1.75"></path>
+<!-- Y-Axis Waveform (Cyan) -->
+<path d="M0,104 Q30,102 60,98 T120,103 T180,97 T240,105 T280,90 T320,106 T360,98 T420,102 T500,101" fill="none" id="pathAccelY" stroke="#5bb8fe" stroke-width="1.75"></path>
+<!-- Z-Axis Waveform (Vivid Crimson Shock Spike) -->
+<path d="M0,100 Q40,101 80,99 T160,101 T210,98 L240,25 L260,165 L285,60 L310,125 L340,92 T400,100 T500,99" fill="none" id="pathAccelZ" stroke="#dc2626" stroke-width="2.5"></path>
+<!-- Spike Highlight Annotation Marker -->
+<circle class="fill-tertiary animate-pulse" cx="240" cy="25" r="4.5"></circle>
+<text fill="#dc2626" font-family="Geist" font-size="10" font-weight="700" x="248" y="24">2.84G SHOCK</text>
+</svg>
+<!-- Time markers -->
+<div class="relative z-10 flex items-center justify-between text-[10px] font-headline text-on-surface-variant px-1 border-t border-surface-container pt-1 tabular-nums">
+<span>-2.0s</span>
+<span>-1.5s</span>
+<span>-1.0s</span>
+<span>-0.5s</span>
+<span class="font-bold text-error">t = 0 (IMPACT)</span>
+<span>+0.5s</span>
+<span>+1.0s</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low flex items-center justify-between text-xs font-headline">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-error-container text-on-error-container">EVENT ID #0829</span>
+<span class="text-on-surface-variant">Classified as transient road cavity strike</span>
+</div>
+<span class="font-bold text-on-surface tabular-nums">Peak Z: 2.84G • 42ms duration</span>
+</div>
+</div>
+<!-- Right Graph: Attitude Gyroscope (Rotational Velocity) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 lg:p-6 shadow-sm flex flex-col justify-between">
+<div>
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">screen_rotation</span>
+<h2 class="text-sm lg:text-base font-headline font-bold text-on-surface">Attitude Gyroscope (Rotational Velocity)</h2>
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-surface-container text-on-surface-variant uppercase">±500°/s</span>
+</div>
+<div class="flex items-center gap-3 text-xs font-headline tabular-nums">
+<span class="flex items-center gap-1 font-semibold text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span>Roll: <span id="valRoll">2.1°/s</span></span>
+<span class="flex items-center gap-1 font-semibold text-error"><span class="w-2 h-2 rounded-full bg-error"></span>Pitch: <span id="valPitch">-4.8°/s</span></span>
+<span class="flex items-center gap-1 font-semibold text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-outline"></span>Yaw: <span id="valYaw">0.4°/s</span></span>
+</div>
+</div>
+<!-- Gyro Plot Container -->
+<div class="relative w-full h-56 bg-surface-container-low rounded-lg p-2 overflow-hidden flex flex-col justify-between">
+<div class="absolute inset-0 grid grid-rows-4 grid-cols-6 pointer-events-none opacity-40">
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-b border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div class="border-r border-surface-container"></div>
+<div></div>
+</div>
+<!-- SVG Gyro curves -->
+<svg class="w-full h-full relative z-10" preserveaspectratio="none" viewbox="0 0 500 200">
+<!-- Center 0°/s line -->
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0" x2="500" y1="100" y2="100"></line>
+<!-- Roll curve (Primary Blue) -->
+<path d="M0,102 Q50,96 100,104 T200,99 L240,75 L280,120 L320,95 T400,101 T500,100" fill="none" id="pathGyroRoll" stroke="#0050cb" stroke-width="2"></path>
+<!-- Pitch deflection dip (Crimson) -->
+<path d="M0,100 Q50,101 110,98 T200,102 L235,160 L270,55 L310,135 L350,96 T440,101 T500,100" fill="none" id="pathGyroPitch" stroke="#ba1a1a" stroke-width="2.25"></path>
+<!-- Yaw slight drift (Gray) -->
+<path d="M0,100 Q80,99 160,101 T300,98 T400,102 T500,100" fill="none" id="pathGyroYaw" stroke="#727687" stroke-dasharray="3,1" stroke-width="1.5"></path>
+<!-- Pitch Rebound Highlight -->
+<circle class="fill-tertiary" cx="235" cy="160" r="4"></circle>
+<text fill="#ba1a1a" font-family="Geist" font-size="10" font-weight="600" x="245" y="166">Pitch Dip -14.2°/s</text>
+</svg>
+<!-- Time markers -->
+<div class="relative z-10 flex items-center justify-between text-[10px] font-headline text-on-surface-variant px-1 border-t border-surface-container pt-1 tabular-nums">
+<span>-2.0s</span>
+<span>-1.5s</span>
+<span>-1.0s</span>
+<span>-0.5s</span>
+<span class="font-semibold text-on-surface">t = 0 (Deflection)</span>
+<span>+0.5s</span>
+<span>+1.0s</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low flex items-center justify-between text-xs font-headline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">explore</span>
+<span class="text-on-surface-variant">Attitude Horizon: <strong class="text-on-surface font-semibold">-1.2° Pitch, +0.6° Roll</strong></span>
+</div>
+<span class="font-bold text-on-surface tabular-nums">Angular Velocity: 5.25°/s Net</span>
+</div>
+</div>
+</section>
+<!-- Interactive Control Row: AI Confidence Distribution & Simulation Presets -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- AI Class Probabilities (Span 6 cols) -->
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-5 lg:p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">donut_small</span>
+<h3 class="text-sm lg:text-base font-headline font-bold text-on-surface">AI Class Probabilities (Softmax Layer)</h3>
+</div>
+<span class="text-[11px] font-label font-medium text-on-surface-variant">Window: 128 samples (1.28s)</span>
+</div>
+<!-- Probability Bars -->
+<div class="flex flex-col gap-3.5">
+<!-- Pothole -->
+<div>
+<div class="flex items-center justify-between text-xs font-headline mb-1">
+<span class="font-bold text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span>
+                  Pothole (Cavity/Strike)
+                </span>
+<span class="font-bold text-error tabular-nums" id="probPothole">97.4%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full transition-all duration-300" id="barPothole" style="width: 97.4%;"></div>
+</div>
+</div>
+<!-- Speed Breaker -->
+<div>
+<div class="flex items-center justify-between text-xs font-headline mb-1">
+<span class="font-medium text-on-surface-variant flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-container"></span>
+                  Speed Breaker (Hump)
+                </span>
+<span class="font-semibold text-on-surface tabular-nums" id="probBreaker">1.8%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-300" id="barBreaker" style="width: 1.8%;"></div>
+</div>
+</div>
+<!-- Rough Cobble -->
+<div>
+<div class="flex items-center justify-between text-xs font-headline mb-1">
+<span class="font-medium text-on-surface-variant flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+                  Rough Cobble / Wash-boarding
+                </span>
+<span class="font-semibold text-on-surface tabular-nums" id="probCobble">0.6%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" id="barCobble" style="width: 0.6%;"></div>
+</div>
+</div>
+<!-- Smooth Road -->
+<div>
+<div class="flex items-center justify-between text-xs font-headline mb-1">
+<span class="font-medium text-on-surface-variant flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+                  Smooth Road (Nominal)
+                </span>
+<span class="font-semibold text-on-surface tabular-nums" id="probSmooth">0.2%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-300" id="barSmooth" style="width: 0.2%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low flex items-center justify-between text-xs font-body text-on-surface-variant">
+<span>Activation: Softmax over 4 classes</span>
+<span class="font-headline font-semibold text-primary">Cross-Entropy Loss: 0.041</span>
+</div>
+</div>
+<!-- Simulation Presets (Span 6 cols) -->
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-5 lg:p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
+<h3 class="text-sm lg:text-base font-headline font-bold text-on-surface">Simulation Presets (Field Testing)</h3>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-primary-fixed text-on-primary-fixed">SYNTHETIC INJECTION</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="presetButtonGroup">
+<!-- Preset 1: Smooth Highway -->
+<button class="preset-btn text-left p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface transition-all flex flex-col gap-1.5" data-preset="smooth">
+<div class="flex items-center justify-between">
+<span class="text-xs font-headline font-bold text-on-surface">Smooth Highway</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<span class="text-[11px] font-body text-on-surface-variant">RMS &lt; 0.9 m/s² • 99.2% Smooth</span>
+<span class="text-[10px] font-headline font-semibold text-secondary">Nominal Cruising @ 65 km/h</span>
+</button>
+<!-- Preset 2: Pothole Strike (Default Selected) -->
+<button class="preset-btn active-preset text-left p-3.5 rounded-xl bg-error-container/30 text-on-surface transition-all flex flex-col gap-1.5 ring-2 ring-error" data-preset="pothole">
+<div class="flex items-center justify-between">
+<span class="text-xs font-headline font-bold text-error flex items-center gap-1.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+                  Pothole Strike
+                </span>
+<span class="text-[10px] font-label font-bold px-1.5 py-0.2 bg-error text-on-error rounded">ACTIVE</span>
+</div>
+<span class="text-[11px] font-body text-on-surface-variant">Peak Z: 2.84G • 97.4% Pothole</span>
+<span class="text-[10px] font-headline font-semibold text-error">Class 2 Vertical Impact</span>
+</button>
+<!-- Preset 3: Speed Breaker -->
+<button class="preset-btn text-left p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface transition-all flex flex-col gap-1.5" data-preset="breaker">
+<div class="flex items-center justify-between">
+<span class="text-xs font-headline font-bold text-on-surface">Speed Breaker</span>
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+</div>
+<span class="text-[11px] font-body text-on-surface-variant">Pitch: ±9.2°/s • 95.8% Breaker</span>
+<span class="text-[10px] font-headline font-semibold text-secondary">Trapezoidal bump profile</span>
+</button>
+<!-- Preset 4: Rough Cobble -->
+<button class="preset-btn text-left p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface transition-all flex flex-col gap-1.5" data-preset="cobble">
+<div class="flex items-center justify-between">
+<span class="text-xs font-headline font-bold text-on-surface">Rough Cobble</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<span class="text-[11px] font-body text-on-surface-variant">High Freq Jitter • 94.1% Rough</span>
+<span class="text-[10px] font-headline font-semibold text-primary">Continuous micro-oscillations</span>
+</button>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low">
+<p class="text-[11px] font-body text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">info</span>
+<span>Note: Injected synthetic accelerometer &amp; gyro telemetry to validate onboard TFLite model inference in Demo Mode.</span>
+</p>
+</div>
+</div>
+</section>
+<!-- Bottom Collapsible Sections -->
+<section class="flex flex-col gap-4">
+<!-- Collapsible Section 1: Advanced Hardware Diagnostics -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="w-full p-4 lg:p-5 flex items-center justify-between text-left hover:bg-surface-container-low/50 transition-colors" id="toggleDiagBtn">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">memory</span>
+<div class="flex flex-col">
+<span class="text-sm font-headline font-bold text-on-surface">Advanced Hardware Diagnostics &amp; Calibration</span>
+<span class="text-xs font-body text-on-surface-variant">ESP32 Silicon Memory, DMA buffers, MPU6050 self-test register 0x34 nominal</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-surface-container text-secondary uppercase">All Subsystems Nominal</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform" id="chevronDiag">expand_more</span>
+</div>
+</button>
+<div class="hidden p-5 pt-0 border-t border-surface-container-low" id="contentDiag">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">ESP32 Heap Memory</span>
+<div class="text-lg font-headline font-bold text-on-surface mt-1 tabular-nums">214,840 B</div>
+<span class="text-[11px] font-body text-secondary">Free internal heap • 82% headroom</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">I2C DMA Ring Buffer</span>
+<div class="text-lg font-headline font-bold text-on-surface mt-1 tabular-nums">0 Dropped</div>
+<span class="text-[11px] font-body text-on-surface-variant">Overrun counter: 0 pkts / 1hr</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">Kalman Filter Bias</span>
+<div class="text-lg font-headline font-bold text-on-surface mt-1 tabular-nums">±0.003 g</div>
+<span class="text-[11px] font-body text-secondary">Gyro zero-drift corrected</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">NTP Clock Sync</span>
+<div class="text-lg font-headline font-bold text-on-surface mt-1 tabular-nums">±1.4 ms</div>
+<span class="text-[11px] font-body text-on-surface-variant">Stratum 2 server lock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Collapsible Section 2: Developer UART Serial Monitor -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="w-full p-4 lg:p-5 flex items-center justify-between text-left hover:bg-surface-container-low/50 transition-colors" id="toggleUartBtn">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">terminal</span>
+<div class="flex flex-col">
+<span class="text-sm font-headline font-bold text-on-surface">Developer UART Serial Monitor (115200 Baud)</span>
+<span class="text-xs font-body text-on-surface-variant font-mono truncate max-w-xl" id="uartPreviewLine">[14:42:08.412] [TFLite_Micro] INVOKE: class=POTHOLE conf=0.974 latency=4.12ms shock=2.84G</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-surface-container text-on-surface-variant uppercase">Auto-Scroll ON</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform" id="chevronUart">expand_more</span>
+</div>
+</button>
+<div class="hidden p-5 pt-0 border-t border-surface-container-low" id="contentUart">
+<div class="mt-4 p-4 rounded-xl bg-inverse-surface text-inverse-on-surface font-mono text-xs overflow-x-auto max-h-56 space-y-1.5 leading-relaxed shadow-inner">
+<div class="text-secondary-fixed-dim">[14:42:07.120] [BOOT] ESP-IDF v4.4.2 XTENSA dual-core 240MHz initialized.</div>
+<div class="text-secondary-fixed-dim">[14:42:07.128] [SENSOR] MPU6050 WHO_AM_I response 0x68 matches register. DLPF set to 42Hz.</div>
+<div class="text-secondary-fixed-dim">[14:42:07.135] [TFLITE] MicroMutableOpResolver loaded 6 operators. Arena size: 28KB.</div>
+<div class="text-outline-variant">[14:42:07.890] [GPS_NMEA] $GPRMC,144207.00,A,3746.494,N,12225.164,W,26.02,214.3,040524,,,A*78</div>
+<div class="text-tertiary-fixed-dim">[14:42:08.380] [ACCEL_INT] Peak acceleration detected Z_raw=7280 (2.84G) &gt; THRESH_TRIG (1.6G)</div>
+<div class="text-primary-fixed-dim font-bold">[14:42:08.412] [TFLite_Micro] INVOKE completed: class_idx=0 (POTHOLE), conf=0.974, latency=4.12ms</div>
+<div class="text-secondary-fixed-dim">[14:42:08.430] [MQTT_PUB] Published to telemetry/transit04/events: {"type":"pothole","g":2.84,"lat":37.7749,"lon":-122.4194}</div>
+<div class="text-surface-dim">[14:42:08.520] [RING_BUF] Window flushed. Resuming nominal 100Hz IMU sampling.</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  (function initLiveMonitoring() {
+    // State management
+    let isStreaming = true;
+    let isPaused = false;
+    let currentPreset = 'pothole';
+
+    // Simulation presets datasets
+    const presetData = {
+      pothole: {
+        title: 'POTHOLE DETECTED',
+        badge: 'CRITICAL IMPACT',
+        subtitle: 'Class 2 Vertical Impact (Depth: ~4.8cm • Transverse)',
+        icon: 'warning',
+        isCritical: true,
+        confText: '97.4%',
+        confRating: 'High Certainty',
+        confPct: 97.4,
+        peakZ: '2.84',
+        speed: '48.2',
+        rms: '3.42',
+        latency: '4.12',
+        x: '0.12 g',
+        y: '-0.08 g',
+        z: '1.84 g',
+        roll: '2.1°/s',
+        pitch: '-4.8°/s',
+        yaw: '0.4°/s',
+        probs: { pothole: '97.4%', breaker: '1.8%', cobble: '0.6%', smooth: '0.2%' },
+        pathZ: 'M0,100 Q40,101 80,99 T160,101 T210,98 L240,25 L260,165 L285,60 L310,125 L340,92 T400,100 T500,99',
+        pathPitch: 'M0,100 Q50,101 110,98 T200,102 L235,160 L270,55 L310,135 L350,96 T440,101 T500,100'
+      },
+      smooth: {
+        title: 'ROAD SURFACE NOMINAL',
+        badge: 'SMOOTH PAVEMENT',
+        subtitle: 'Grade A Asphalt • Low roughness variance',
+        icon: 'check_circle',
+        isCritical: false,
+        confText: '99.2%',
+        confRating: 'High Certainty',
+        confPct: 99.2,
+        peakZ: '1.04',
+        speed: '65.0',
+        rms: '0.78',
+        latency: '3.89',
+        x: '0.01 g',
+        y: '0.02 g',
+        z: '1.01 g',
+        roll: '0.3°/s',
+        pitch: '0.1°/s',
+        yaw: '0.1°/s',
+        probs: { pothole: '0.3%', breaker: '0.4%', cobble: '0.1%', smooth: '99.2%' },
+        pathZ: 'M0,100 Q40,99 80,101 T160,100 T240,99 T320,101 T400,100 T500,100',
+        pathPitch: 'M0,100 Q50,100 110,99 T200,100 T300,101 T400,100 T500,100'
+      },
+      breaker: {
+        title: 'SPEED BREAKER DETECTED',
+        badge: 'MODERATE DEFLECTION',
+        subtitle: 'Standard trapezoidal traffic calming hump',
+        icon: 'alt_route',
+        isCritical: false,
+        confText: '95.8%',
+        confRating: 'High Certainty',
+        confPct: 95.8,
+        peakZ: '1.68',
+        speed: '24.5',
+        rms: '2.14',
+        latency: '4.05',
+        x: '0.05 g',
+        y: '-0.14 g',
+        z: '1.45 g',
+        roll: '0.8°/s',
+        pitch: '9.2°/s',
+        yaw: '0.2°/s',
+        probs: { pothole: '2.4%', breaker: '95.8%', cobble: '1.2%', smooth: '0.6%' },
+        pathZ: 'M0,100 Q60,99 120,101 T200,98 L240,55 L280,130 L320,95 T400,100 T500,100',
+        pathPitch: 'M0,100 Q50,98 120,102 L220,40 L260,150 L300,80 L340,102 T500,100'
+      },
+      cobble: {
+        title: 'ROUGH SURFACE DETECTED',
+        badge: 'ELEVATED VIBRATION',
+        subtitle: 'High frequency continuous micro-shocks',
+        icon: 'grain',
+        isCritical: false,
+        confText: '94.1%',
+        confRating: 'Certain',
+        confPct: 94.1,
+        peakZ: '1.92',
+        speed: '38.0',
+        rms: '2.88',
+        latency: '4.18',
+        x: '0.34 g',
+        y: '0.28 g',
+        z: '1.58 g',
+        roll: '3.4°/s',
+        pitch: '-2.9°/s',
+        yaw: '1.2°/s',
+        probs: { pothole: '3.1%', breaker: '1.8%', cobble: '94.1%', smooth: '1.0%' },
+        pathZ: 'M0,100 L30,85 L60,115 L90,80 L120,120 L150,85 L180,118 L210,75 L240,125 L270,82 L300,118 L330,84 L360,116 L400,90 T500,100',
+        pathPitch: 'M0,100 L40,88 L80,112 L120,90 L160,110 L200,85 L240,115 L280,90 L320,110 L360,92 L400,108 T500,100'
+      }
+    };
+
+    // Apply preset updates
+    function applyPreset(presetKey) {
+      const data = presetData[presetKey];
+      if (!data) return;
+
+      currentPreset = presetKey;
+
+      // Update Hero Section
+      const titleEl = document.getElementById('detectedClassTitle');
+      const badgeEl = document.getElementById('severityTag');
+      const subEl = document.getElementById('severitySubtitle');
+      const iconEl = document.getElementById('detectionIcon');
+
+      titleEl.innerText = data.title;
+      badgeEl.innerText = data.badge;
+      subEl.innerText = data.subtitle;
+      iconEl.innerText = data.icon;
+
+      if (data.isCritical) {
+        titleEl.className = 'text-xl font-headline font-bold text-error tracking-tight';
+        badgeEl.className = 'px-2 py-0.5 rounded text-[10px] font-label font-bold bg-error text-on-error uppercase';
+      } else {
+        titleEl.className = 'text-xl font-headline font-bold text-secondary tracking-tight';
+        badgeEl.className = 'px-2 py-0.5 rounded text-[10px] font-label font-bold bg-secondary text-on-secondary uppercase';
+      }
+
+      document.getElementById('confidenceValueText').innerText = data.confText;
+      document.getElementById('confidenceRating').innerText = data.confRating;
+      document.getElementById('confidenceCircle').setAttribute('stroke-dasharray', `${data.confPct}, 100`);
+      document.getElementById('heroPeakZ').innerText = data.peakZ;
+      document.getElementById('heroVelocity').innerText = `${data.speed} km/h`;
+
+      // Update Live Telemetry Cards
+      document.getElementById('metricSpeed').innerText = data.speed;
+      document.getElementById('speedBar').style.width = `${Math.min(100, parseFloat(data.speed))}%`;
+
+      document.getElementById('metricRms').innerText = data.rms;
+      const rmsAlert = document.getElementById('rmsAlertBadge');
+      const rmsExceed = document.getElementById('rmsThresholdText');
+      if (parseFloat(data.rms) > 3.0) {
+        rmsAlert.innerText = 'Critical';
+        rmsAlert.className = 'px-1.5 py-0.5 rounded text-[10px] font-label font-bold bg-error-container text-on-error-container uppercase';
+        rmsExceed.innerText = 'Exceedance +14%';
+        rmsExceed.className = 'font-semibold text-error';
+      } else if (parseFloat(data.rms) > 1.5) {
+        rmsAlert.innerText = 'Elevated';
+        rmsAlert.className = 'px-1.5 py-0.5 rounded text-[10px] font-label font-bold bg-surface-container text-secondary uppercase';
+        rmsExceed.innerText = 'Within Guardband';
+        rmsExceed.className = 'font-semibold text-secondary';
+      } else {
+        rmsAlert.innerText = 'Nominal';
+        rmsAlert.className = 'px-1.5 py-0.5 rounded text-[10px] font-label font-bold bg-secondary-fixed text-on-secondary-fixed uppercase';
+        rmsExceed.innerText = 'Safe Baseline';
+        rmsExceed.className = 'font-semibold text-secondary';
+      }
+
+      document.getElementById('metricLatency').innerText = data.latency;
+
+      // Update Axes text readouts
+      document.getElementById('valX').innerText = data.x;
+      document.getElementById('valY').innerText = data.y;
+      document.getElementById('valZ').innerText = data.z;
+      document.getElementById('valRoll').innerText = data.roll;
+      document.getElementById('valPitch').innerText = data.pitch;
+      document.getElementById('valYaw').innerText = data.yaw;
+
+      // Update Waveform SVGs
+      document.getElementById('pathAccelZ').setAttribute('d', data.pathZ);
+      document.getElementById('pathGyroPitch').setAttribute('d', data.pathPitch);
+
+      // Update Class Probabilities
+      document.getElementById('probPothole').innerText = data.probs.pothole;
+      document.getElementById('barPothole').style.width = data.probs.pothole;
+      document.getElementById('probBreaker').innerText = data.probs.breaker;
+      document.getElementById('barBreaker').style.width = data.probs.breaker;
+      document.getElementById('probCobble').innerText = data.probs.cobble;
+      document.getElementById('barCobble').style.width = data.probs.cobble;
+      document.getElementById('probSmooth').innerText = data.probs.smooth;
+      document.getElementById('barSmooth').style.width = data.probs.smooth;
+
+      // Update Preset Button styles
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-preset') === presetKey;
+        if (isSelected) {
+          btn.classList.add('ring-2', 'ring-primary', 'bg-surface-container');
+          btn.classList.remove('bg-surface-container-low');
+        } else {
+          btn.classList.remove('ring-2', 'ring-primary', 'ring-error', 'bg-surface-container', 'bg-error-container/30');
+          btn.classList.add('bg-surface-container-low');
+        }
+      });
+    }
+
+    // Attach Preset Button Listeners
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pKey = btn.getAttribute('data-preset');
+        applyPreset(pKey);
+      });
+    });
+
+    // Stream control toggles
+    const streamToggleBtn = document.getElementById('streamToggleBtn');
+    const pauseToggleBtn = document.getElementById('pauseToggleBtn');
+    const resetBufferBtn = document.getElementById('resetBufferBtn');
+    const streamStatusText = document.getElementById('streamStatusText');
+    const streamPing = document.getElementById('streamPing');
+
+    streamToggleBtn.addEventListener('click', () => {
+      isStreaming = !isStreaming;
+      if (isStreaming) {
+        streamStatusText.innerText = 'Streaming';
+        streamPing.classList.add('animate-ping');
+      } else {
+        streamStatusText.innerText = 'Halted';
+        streamPing.classList.remove('animate-ping');
+      }
+    });
+
+    pauseToggleBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      pauseToggleBtn.innerHTML = isPaused 
+        ? '<span class="material-symbols-outlined text-[16px]">play_arrow</span><span>Resume</span>' 
+        : '<span class="material-symbols-outlined text-[16px]">pause</span><span>Pause</span>';
+    });
+
+    resetBufferBtn.addEventListener('click', () => {
+      resetBufferBtn.classList.add('rotate-180', 'transition-transform');
+      setTimeout(() => resetBufferBtn.classList.remove('rotate-180'), 300);
+      applyPreset('pothole');
+    });
+
+    // Collapsible Drawer 1: Diagnostics
+    const toggleDiagBtn = document.getElementById('toggleDiagBtn');
+    const contentDiag = document.getElementById('contentDiag');
+    const chevronDiag = document.getElementById('chevronDiag');
+
+    toggleDiagBtn.addEventListener('click', () => {
+      const isHidden = contentDiag.classList.contains('hidden');
+      if (isHidden) {
+        contentDiag.classList.remove('hidden');
+        chevronDiag.style.transform = 'rotate(180deg)';
+      } else {
+        contentDiag.classList.add('hidden');
+        chevronDiag.style.transform = 'rotate(0deg)';
+      }
+    });
+
+    // Collapsible Drawer 2: UART Serial Monitor
+    const toggleUartBtn = document.getElementById('toggleUartBtn');
+    const contentUart = document.getElementById('contentUart');
+    const chevronUart = document.getElementById('chevronUart');
+
+    toggleUartBtn.addEventListener('click', () => {
+      const isHidden = contentUart.classList.contains('hidden');
+      if (isHidden) {
+        contentUart.classList.remove('hidden');
+        chevronUart.style.transform = 'rotate(180deg)';
+      } else {
+        contentUart.classList.add('hidden');
+        chevronUart.style.transform = 'rotate(0deg)';
+      }
+    });
+
+    // Micro-jitter simulation for live telemetry feel
+    setInterval(() => {
+      if (!isStreaming || isPaused) return;
+
+      const baseData = presetData[currentPreset];
+      const varianceSpeed = (parseFloat(baseData.speed) + (Math.random() * 0.4 - 0.2)).toFixed(1);
+      document.getElementById('metricSpeed').innerText = varianceSpeed;
+
+      const varianceLatency = (parseFloat(baseData.latency) + (Math.random() * 0.1 - 0.05)).toFixed(2);
+      document.getElementById('metricLatency').innerText = varianceLatency;
+    }, 1200);
+
+  })();
+</script></main></div></body></html>

@@ -1,0 +1,116 @@
+{
+  "modelName": "RoadPilot-RandomForest-Classifier",
+  "algorithm": "RandomForest",
+  "classes": [
+    "Smooth Road",
+    "Pothole",
+    "Speed Breaker",
+    "Rough Road"
+  ],
+  "classToIdx": {
+    "Smooth Road": 0,
+    "Pothole": 1,
+    "Speed Breaker": 2,
+    "Rough Road": 3
+  },
+  "idxToClass": {
+    "0": "Smooth Road",
+    "1": "Pothole",
+    "2": "Speed Breaker",
+    "3": "Rough Road"
+  },
+  "featureNames": [
+    "dyn_vert_rms",
+    "dyn_vert_var",
+    "peak_to_peak_amp",
+    "crest_factor",
+    "mad_tilde_az",
+    "dyn_vert_jerk_rms",
+    "ah_mean",
+    "ah_var",
+    "roll_rate_rms",
+    "pitch_rate_rms",
+    "total_accel_energy",
+    "f_dom",
+    "e_low_band",
+    "e_high_band",
+    "spectral_energy_ratio",
+    "jerk_zcr"
+  ],
+  "trainedAt": "2026-11-15T07:20:08.531910+00:00",
+  "totalSamples": 5441,
+  "trainSamples": 4352,
+  "testSamples": 1089,
+  "metrics": {
+    "testAccuracy": 0.9963,
+    "testMacroF1": 0.9964,
+    "cvMacroF1": 0.9996,
+    "confusionMatrix": [
+      [
+        336,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        249,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        250,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        250
+      ]
+    ],
+    "classificationReport": {
+      "Smooth Road": {
+        "precision": 0.9911504424778761,
+        "recall": 1.0,
+        "f1-score": 0.9955555555555555,
+        "support": 336.0
+      },
+      "Pothole": {
+        "precision": 1.0,
+        "recall": 0.9841897233201581,
+        "f1-score": 0.9920318725099602,
+        "support": 253.0
+      },
+      "Speed Breaker": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 250.0
+      },
+      "Rough Road": {
+        "precision": 0.9960159362549801,
+        "recall": 1.0,
+        "f1-score": 0.998003992015968,
+        "support": 250.0
+      },
+      "accuracy": 0.9963269054178145,
+      "macro avg": {
+        "precision": 0.996791594683214,
+        "recall": 0.9960474308300395,
+        "f1-score": 0.9963978550203709,
+        "support": 1089.0
+      },
+      "weighted avg": {
+        "precision": 0.9963549428248957,
+        "recall": 0.9963269054178145,
+        "f1-score": 0.9963193098399252,
+        "support": 1089.0
+      }
+    }
+  },
+  "modelStatus": "TRAINED_PRODUCTION",
+  "modelVersion": "v1.0-calibrated"
+}

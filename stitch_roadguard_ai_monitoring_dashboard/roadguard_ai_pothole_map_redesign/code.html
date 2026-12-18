@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+
+<html class="" lang="en" style=""><head><meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary selection:text-white min-h-screen flex flex-col md:flex-row"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>RoadGuard AI — Variant C: Full-Bleed Map &amp; Bottom Telemetry Console</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+@layer base {
+  html,body{margin:0;padding:0;}
+  body{overscroll-behavior:none;}
+}
+::-webkit-scrollbar{display:none;}
+
+/* Radar Sweep Animation */
+@keyframes radar-sweep {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.animate-radar {
+  animation: radar-sweep 5s linear infinite;
+  transform-origin: center center;
+}
+
+/* Vehicle Multi-Ring Radar Echo */
+@keyframes ring-expand-blue {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  60% { opacity: 0.4; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.pulse-ring-1 {
+  animation: ring-expand-blue 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+.pulse-ring-2 {
+  animation: ring-expand-blue 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) 0.8s infinite;
+}
+.pulse-ring-3 {
+  animation: ring-expand-blue 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) 1.6s infinite;
+}
+
+/* Hazard Halo Expanding Waves */
+@keyframes ring-expand-red {
+  0% { transform: scale(0.7); opacity: 0.85; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.hazard-halo-red {
+  animation: ring-expand-red 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes ring-expand-amber {
+  0% { transform: scale(0.7); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.hazard-halo-amber {
+  animation: ring-expand-amber 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle Marker Float */
+@keyframes beacon-float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-3px); }
+}
+.beacon-bounce {
+  animation: beacon-float 2.5s ease-in-out infinite;
+}
+
+/* Flowing Trajectory Dash Line */
+@keyframes corridor-flow {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+.animate-telemetry-flow {
+  stroke-dasharray: 6 6;
+  animation: corridor-flow 1.2s linear infinite;
+}
+
+/* Glowing Live Sync Pulse */
+@keyframes live-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 102, 255, 0); }
+  50% { box-shadow: 0 0 8px 2px rgba(0, 102, 255, 0.35); }
+}
+.live-sync-glow {
+  animation: live-glow 1.8s ease-in-out infinite;
+}
+
+/* MPU6050 Accelerometer Electric Shimmer */
+@keyframes accel-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.accel-live-bar {
+  background: linear-gradient(90deg, #0050cb 0%, #0066ff 35%, #059669 50%, #0066ff 65%, #0050cb 100%);
+  background-size: 200% 100%;
+  animation: accel-shimmer 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar,
+  .pulse-ring-1,
+  .pulse-ring-2,
+  .pulse-ring-3,
+  .hazard-halo-red,
+  .hazard-halo-amber,
+  .beacon-bounce,
+  .animate-telemetry-flow,
+  .live-sync-glow,
+  .accel-live-bar {
+    animation: none !important;
+  }
+}
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"error-container": "#ffdad6", secondary: "#006398", "primary-container": "#0066ff", tertiary: "#b70011", "on-error-container": "#93000a", surface: "#f9f9ff", "on-secondary-fixed-variant": "#004b73", "surface-container-high": "#dee8ff", background: "#f9f9ff", "on-background": "#111c2d", "inverse-primary": "#b3c5ff", "secondary-fixed-dim": "#93ccff", "tertiary-fixed-dim": "#ffb4ab", error: "#ba1a1a", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#410002", "on-primary-container": "#f8f7ff", "on-surface-variant": "#424656", "outline-variant": "#c2c6d8", "on-secondary-fixed": "#001d31", "tertiary-container": "#dc2626", "on-primary-fixed": "#001849", "surface-variant": "#d8e3fb", "primary-fixed-dim": "#b3c5ff", "surface-container-highest": "#d8e3fb", "primary-fixed": "#dae1ff", "surface-container": "#e7eeff", outline: "#727687", "on-surface": "#111c2d", "inverse-surface": "#263143", primary: "#0050cb", "secondary-fixed": "#cce5ff", "tertiary-fixed": "#ffdad6", "surface-container-lowest": "#ffffff", "surface-bright": "#f9f9ff", "surface-dim": "#cfdaf2", "inverse-on-surface": "#ecf1ff", "on-secondary": "#ffffff", "secondary-container": "#5bb8fe", "on-tertiary-container": "#fff6f5", "surface-tint": "#0054d6", "surface-container-low": "#f0f3ff", "on-tertiary-fixed-variant": "#93000b", "on-secondary-container": "#00476e", "on-primary": "#ffffff", "on-primary-fixed-variant": "#003fa4", "on-error": "#ffffff", success: "#059669", warning: "#d97706"}, fontFamily: {"label-caps": ["Geist", "monospace"], "headline-md": ["Geist", "sans-serif"], "body-sm": ["Inter", "sans-serif"], "headline-sm": ["Geist", "sans-serif"], "telemetry-lg": ["Geist", "sans-serif"], "telemetry-sm": ["Inter", "sans-serif"], "headline-lg": ["Geist", "sans-serif"], "body-lg": ["Inter", "sans-serif"], "body-md": ["Inter", "sans-serif"], "telemetry-md": ["Geist", "sans-serif"], headline: ["Geist"], display: ["Geist"], body: ["Inter"], label: ["Geist"]}, fontSize: {"label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.06em", fontWeight: "600"}], "headline-md": ["22px", {lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["12px", {lineHeight: "18px", fontWeight: "400"}], "headline-sm": ["18px", {lineHeight: "26px", fontWeight: "600"}], "telemetry-lg": ["22px", {lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "700"}], "telemetry-sm": ["11px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500"}], "headline-lg": ["30px", {lineHeight: "38px", letterSpacing: "-0.015em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "telemetry-md": ["13px", {lineHeight: "18px", letterSpacing: "-0.01em", fontWeight: "600"}]}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}}}};</script>
+<!-- Left Navigation Sidebar (Light Theme Crisp) -->
+<aside class="w-full md:w-64 lg:w-72 md:fixed md:left-0 md:top-0 md:h-full bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_12px_rgba(0,10,30,0.06)] border-r border-outline-variant/30">
+<div class="flex flex-col">
+<!-- Brand Header -->
+<div class="h-16 px-4 flex items-center justify-between border-b border-outline-variant/25 bg-surface-container-lowest">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">radar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-on-surface font-semibold tracking-tight">RoadGuard AI</span>
+<span class="font-label-caps text-label-caps text-primary tracking-widest">v2.4 Telemetry</span>
+</div>
+</div>
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-600 shadow-[0_0_8px_rgba(5,150,105,0.4)] animate-pulse"></div>
+</div>
+<!-- Telemetry Status Ribbon -->
+<div class="px-4 py-2">
+<div class="px-2.5 py-1.5 rounded-lg bg-surface-container flex items-center justify-between border border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-outline">TELEMETRY FEED</span>
+<span class="font-telemetry-sm text-telemetry-sm text-emerald-700 flex items-center gap-1.5 font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>
+<span class="live-sync-glow rounded px-1">ONLINE</span>
+</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 px-3 py-2">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="overview" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">dashboard</span>
+<span class="font-body-md">Overview</span>
+</div>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container text-outline">CORE</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="live-monitoring" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">sensors</span>
+<span class="font-body-md">Live Monitoring</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">ESP32 Active</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="pothole-map" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-primary">map</span>
+<span class="font-body-md text-primary font-semibold">Pothole Map</span>
+</div>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-primary text-white font-bold">GEO</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ai-analytics" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">psychology</span>
+<span class="font-body-md">AI Analytics</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="road-health" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">linear_scale</span>
+<span class="font-body-md">Road Health</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="detection-history" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">history</span>
+<span class="font-body-md">Detection History</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="devices" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">developer_board</span>
+<span class="font-body-md">Devices</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm text-outline">12 Nodes</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="reports" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">assessment</span>
+<span class="font-body-md">Reports</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="settings" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">tune</span>
+<span class="font-body-md">Settings</span>
+</div>
+</a>
+</nav>
+</div>
+<!-- Accelerometer Sensor Status Footer -->
+<div class="p-3 bg-surface-container-low border-t border-outline-variant/30">
+<div class="p-2.5 rounded-lg bg-surface-container flex flex-col gap-1.5 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline">MPU6050 ACCEL</span>
+<span class="font-telemetry-sm text-telemetry-sm text-emerald-700 font-bold">±4G READY</span>
+</div>
+<div class="w-full h-1.5 bg-white rounded-full overflow-hidden shadow-inner border border-outline-variant/30">
+<div class="h-full accel-live-bar w-4/5 rounded-full transition-all duration-300"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="w-full md:pl-64 lg:pl-72 flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- Global Top Navigation Bar (Crisp Light Theme) -->
+<header class="w-full h-14 bg-surface-container-lowest z-40 px-4 md:px-6 flex items-center justify-between shadow-[0_1px_6px_rgba(0,10,30,0.04)] border-b border-outline-variant/30 shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center gap-2 truncate">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping shrink-0"></div>
+<span class="font-telemetry-sm text-telemetry-sm text-on-surface truncate">
+          Connected: <span class="text-primary font-bold">Unit-ESP32-A4</span> (12ms ping)
+        </span>
+</div>
+<div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/30 shrink-0">
+<span class="font-label-caps text-label-caps text-emerald-700 flex items-center gap-1.5 font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>ACTIVE VEHICLE SENSOR LINK
+        </span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline font-medium" id="utcClock">UTC 07:04:10.2</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="relative w-44 sm:w-60 md:w-64 hidden sm:block">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-8 pl-8 pr-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline/70 font-body-sm text-[12px] focus:outline-none focus:ring-1 focus:ring-primary border border-outline-variant/30 transition-all" placeholder="Search coordinates, vehicle ID..." type="text"/>
+</div>
+<button class="relative p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-tertiary-container text-white flex items-center justify-center font-label-caps text-[9px] font-bold shadow-sm">3</span>
+</button>
+<div class="flex items-center gap-2.5 pl-3 border-l border-outline-variant/30">
+<div class="hidden sm:flex flex-col text-right">
+<span class="font-body-sm text-[12px] text-on-surface font-semibold">Senior Fleet Engineer</span>
+<span class="font-telemetry-sm text-[10px] text-outline">Unit Delta #04</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Full-Bleed Map (Top 65%) + Bottom Telemetry Console (Bottom 35%) -->
+<main class="w-full flex-1 flex flex-col min-h-0 bg-background overflow-hidden"><div class="flex flex-col w-full h-full min-h-0 bg-background relative overflow-hidden">
+<!-- Top Telemetry Subheader & Filter Ribbon -->
+<section class="w-full bg-surface-container-lowest border-b border-outline-variant/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-sm z-30">
+<div class="flex flex-wrap items-center gap-3 min-w-0">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-sm text-[17px] text-on-surface font-bold tracking-tight">Pothole Map</h1>
+<span class="font-label-caps text-[10px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold tracking-wider">GEO-TELEMETRY</span>
+<span class="font-label-caps text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold border border-amber-200">DEMO MODE (SIMULATED)</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant truncate">
+          Geospatial hazard triage, fleet vector tracking &amp; MPU6050 impulse telemetry
+        </p>
+</div>
+<div class="h-6 w-px bg-outline-variant/40 hidden md:block"></div>
+<!-- Vehicle Link Status Capsule -->
+<div class="hidden lg:flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-md border border-outline-variant/30">
+<span class="material-symbols-outlined text-[16px] text-primary">directions_car</span>
+<span class="font-body-sm text-[12px] font-semibold text-on-surface">Unit-ESP32-A4</span>
+<span class="text-outline text-[11px]">(Ford Transit #04)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse ml-1"></span>
+<span class="font-label-caps text-[10px] text-emerald-700 font-bold">12ms · 3D FIX (14 SATS)</span>
+</div>
+<!-- Last Update Timestamp -->
+<div class="hidden xl:flex items-center gap-1.5 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Last Ping: <strong class="text-on-surface">UTC 14:48:12 (Just now)</strong></span>
+</div>
+</div>
+<!-- Map Layer Switcher Tabs -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg border border-outline-variant/30" id="layerButtonsGroup">
+<button class="px-2.5 py-1 rounded font-label-caps text-[11px] transition-all bg-primary text-white shadow-sm flex items-center gap-1" data-layer="standard">
+<span class="material-symbols-outlined text-[14px]">map</span>
+<span>Road Map (Vector HUD)</span>
+</button>
+<button class="px-2.5 py-1 rounded font-label-caps text-[11px] transition-all text-on-surface-variant hover:bg-surface-container flex items-center gap-1" data-layer="heatmap">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+<span>Hazard Heatmap</span>
+</button>
+<button class="px-2.5 py-1 rounded font-label-caps text-[11px] transition-all text-on-surface-variant hover:bg-surface-container flex items-center gap-1" data-layer="path">
+<span class="material-symbols-outlined text-[14px]">route</span>
+<span>Route Breadcrumbs</span>
+</button>
+<button class="px-2.5 py-1 rounded font-label-caps text-[11px] transition-all text-on-surface-variant hover:bg-surface-container flex items-center gap-1" data-layer="satellite">
+<span class="material-symbols-outlined text-[14px]">satellite_alt</span>
+<span>Satellite Hybrid</span>
+</button>
+</div>
+</section>
+<!-- Interactive Map Workspace Shell -->
+<div class="relative flex-1 w-full min-h-0 bg-surface overflow-hidden select-none">
+<!-- Floating Top Map Filter HUD Ribbon -->
+<div class="absolute top-3 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+<div class="flex flex-wrap items-center gap-2 pointer-events-auto bg-surface-container-lowest/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-outline-variant/40 shadow-md">
+<!-- Severity Filter Select -->
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[16px]">filter_alt</span>
+<span class="font-label-caps text-[11px] text-outline uppercase tracking-wider">Severity:</span>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-[12px] rounded border border-outline-variant/40 px-2 py-0.5 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="severityFilter">
+<option value="all">All Grades (348)</option>
+<option value="critical">Grade IV Critical (&gt;5cm)</option>
+<option value="moderate">Grade II/III Moderate</option>
+<option value="minor">Grade I Minor / Breaker</option>
+</select>
+</div>
+<div class="h-4 w-px bg-outline-variant/40 hidden sm:block"></div>
+<!-- Anomaly Type -->
+<div class="hidden md:flex items-center gap-1.5">
+<span class="font-label-caps text-[11px] text-outline uppercase tracking-wider">Type:</span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-0.5 rounded text-[11px] font-medium bg-primary-fixed text-on-primary-fixed border border-primary/20">Potholes</button>
+<button class="px-2 py-0.5 rounded text-[11px] font-medium text-on-surface-variant hover:bg-surface-container">Speed Bump</button>
+<button class="px-2 py-0.5 rounded text-[11px] font-medium text-on-surface-variant hover:bg-surface-container">Corrugation</button>
+</div>
+</div>
+<div class="h-4 w-px bg-outline-variant/40 hidden sm:block"></div>
+<!-- Confidence Slider Pill -->
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-[11px] text-outline uppercase tracking-wider">Conf:</span>
+<input class="w-16 h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" id="confSlider" max="98" min="70" type="range" value="85"/>
+<span class="font-telemetry-sm text-[11px] font-bold text-primary min-w-[34px]" id="confValue">&gt;85%</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/40 hidden lg:block"></div>
+<!-- Fleet Selector -->
+<div class="hidden lg:flex items-center gap-1.5">
+<span class="font-label-caps text-[11px] text-outline uppercase tracking-wider">Vehicle:</span>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-[12px] rounded border border-outline-variant/40 px-2 py-0.5 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Unit-ESP32-A4 (Active Focus)</option>
+<option>Unit-ESP32-B2 (Route South)</option>
+<option>All Fleet (18 Online)</option>
+</select>
+</div>
+</div>
+<!-- Live Sync Count Badge & GPS Simulation Banner -->
+<div class="flex items-center gap-2 pointer-events-auto">
+<div class="flex items-center gap-1.5 bg-surface-container-lowest/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-outline-variant/40 shadow-md">
+<span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+<span class="font-body-sm text-[12px] text-on-surface font-semibold"><span class="text-primary font-bold" id="hazardCount">348</span> Marked Hazards</span>
+<span class="font-label-caps text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">LIVE SYNC</span>
+</div>
+</div>
+</div>
+<!-- Vector GIS Map Rendering Canvas -->
+<div class="absolute inset-0 w-full h-full transition-transform duration-300 origin-center" data-scale="1" id="mapTileBase">
+<!-- Vector Basemap SVG (San Francisco Urban Grid & Road Corridor) -->
+<svg class="w-full h-full object-cover" preserveaspectratio="xMidYMid slice" viewbox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="50" id="lightGridPatt" patternunits="userSpaceOnUse" width="50">
+<path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e2e8f0" stroke-opacity="0.8" stroke-width="0.75"></path>
+</pattern>
+<lineargradient id="routeGradient" x1="0%" x2="100%" y1="100%" y2="0%">
+<stop offset="0%" stop-color="#0050cb" stop-opacity="0.9"></stop>
+<stop offset="60%" stop-color="#0066ff" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#5bb8fe" stop-opacity="0.8"></stop>
+</lineargradient>
+<lineargradient id="heatRed" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#dc2626" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#dc2626" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="heatAmber" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#d97706" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#d97706" stop-opacity="0"></stop>
+</lineargradient>
+<radialgradient cx="50%" cy="50%" id="vehicleRadarGrad" r="50%">
+<stop offset="0%" stop-color="#0066ff" stop-opacity="0.3"></stop>
+<stop offset="60%" stop-color="#0066ff" stop-opacity="0.08"></stop>
+<stop offset="100%" stop-color="#0066ff" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<!-- Landmass & Urban Parcel Background -->
+<rect fill="#f8fafc" height="720" width="1000"></rect>
+<rect fill="url(#lightGridPatt)" height="720" width="1000"></rect>
+<!-- SF Bay Water Body (North East Coastline) -->
+<path d="M 850 0 L 1000 0 L 1000 340 C 960 310 930 260 910 200 C 890 140 870 70 850 0 Z" fill="#e0f2fe" opacity="0.6"></path>
+<text fill="#006398" font-family="Geist" font-size="11" font-weight="600" letter-spacing="2" opacity="0.5" x="930" y="100">SAN FRANCISCO BAY</text>
+<!-- Urban District Parks / Presidios / Squares -->
+<rect fill="#dcfce7" height="90" opacity="0.7" rx="4" width="130" x="180" y="140"></rect>
+<text fill="#059669" font-family="Inter" font-size="10" font-weight="600" opacity="0.7" x="190" y="160">Alamo Square Park</text>
+<rect fill="#dcfce7" height="70" opacity="0.7" rx="4" width="160" x="520" y="240"></rect>
+<text fill="#059669" font-family="Inter" font-size="10" font-weight="600" opacity="0.7" x="530" y="260">Civic Center Plaza</text>
+<rect fill="#f1f5f9" height="110" rx="4" stroke="#cbd5e1" stroke-dasharray="3 3" width="120" x="740" y="440"></rect>
+<text fill="#64748b" font-family="Inter" font-size="10" opacity="0.8" x="750" y="465">Mission Bay Depot</text>
+<!-- Secondary Urban Grid Lines -->
+<g opacity="0.7" stroke="#cbd5e1" stroke-linecap="round" stroke-width="1.8">
+<!-- Horizontal Cross Streets -->
+<line x1="50" x2="950" y1="120" y2="120"></line>
+<line x1="60" x2="940" y1="200" y2="200"></line>
+<line x1="80" x2="920" y1="280" y2="280"></line>
+<line x1="100" x2="900" y1="360" y2="360"></line>
+<line x1="120" x2="880" y1="440" y2="440"></line>
+<line x1="140" x2="860" y1="520" y2="520"></line>
+<line x1="160" x2="840" y1="600" y2="600"></line>
+<!-- Vertical Cross Streets -->
+<line x1="160" x2="160" y1="40" y2="680"></line>
+<line x1="260" x2="260" y1="40" y2="680"></line>
+<line x1="360" x2="360" y1="40" y2="680"></line>
+<line x1="460" x2="460" y1="40" y2="680"></line>
+<line x1="560" x2="560" y1="40" y2="680"></line>
+<line x1="660" x2="660" y1="40" y2="680"></line>
+<line x1="760" x2="760" y1="40" y2="680"></line>
+<line x1="860" x2="860" y1="40" y2="680"></line>
+</g>
+<!-- Major Arterial Thoroughfares (Bold Light Gray with Inner White Roadbed) -->
+<g stroke-linecap="round" stroke-linejoin="round">
+<!-- HWY 101 / Central Freeway Diagonal -->
+<path d="M 80 680 L 320 540 L 460 480 L 680 320 L 920 180" fill="none" stroke="#cbd5e1" stroke-width="14"></path>
+<path d="M 80 680 L 320 540 L 460 480 L 680 320 L 920 180" fill="none" stroke="#ffffff" stroke-width="10"></path>
+<!-- Market Street Corridor Diagonal -->
+<path d="M 220 620 L 480 440 L 680 340 L 890 260" fill="none" stroke="#cbd5e1" stroke-width="18"></path>
+<path d="M 220 620 L 480 440 L 680 340 L 890 260" fill="none" stroke="#ffffff" stroke-width="14"></path>
+<!-- Van Ness Avenue (N-S Arterial) -->
+<line stroke="#cbd5e1" stroke-width="14" x1="460" x2="460" y1="40" y2="680"></line>
+<line stroke="#ffffff" stroke-width="10" x1="460" x2="460" y1="40" y2="680"></line>
+<!-- Mission Street Parallel -->
+<path d="M 240 660 L 500 480 L 700 380 L 910 300" fill="none" stroke="#cbd5e1" stroke-width="12"></path>
+<path d="M 240 660 L 500 480 L 700 380 L 910 300" fill="none" stroke="#ffffff" stroke-width="8"></path>
+</g>
+<!-- Street Names Vector Callouts -->
+<g fill="#475569" font-family="Inter" font-size="10" font-weight="600" letter-spacing="1">
+<text transform="rotate(-34 310 555)" x="310" y="555">MARKET STREET CORRIDOR</text>
+<text transform="rotate(90 468 160)" x="468" y="160">VAN NESS AVE (RT 101)</text>
+<text transform="rotate(-28 690 325)" x="690" y="325">MISSION STREET</text>
+<text x="730" y="240">HOWARD ST</text>
+<text x="710" y="195">FOLSOM ST</text>
+<text x="590" y="470">SOMA SUB-GRID</text>
+</g>
+<!-- Heatmap Overlay SVG Layer (Toggleable) -->
+<g class="transition-opacity duration-300 pointer-events-none" id="heatmapLayerSvg" opacity="0.6">
+<circle cx="640" cy="400" fill="url(#heatRed)" r="85"></circle>
+<circle cx="610" cy="425" fill="url(#heatRed)" r="70"></circle>
+<circle cx="710" cy="360" fill="url(#heatAmber)" r="60"></circle>
+<circle cx="420" cy="520" fill="url(#heatAmber)" r="75"></circle>
+<circle cx="820" cy="280" fill="url(#heatAmber)" r="50"></circle>
+</g>
+<!-- Active Breadcrumb Past Route Trail (Traversed Path) -->
+<path d="M 300 705 L 420 520 L 580 430 L 640 400" fill="none" id="traversedPathTrack" opacity="0.9" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<!-- Planned Trajectory / Forward Corridor Vector -->
+<path class="animate-telemetry-flow" d="M 300 705 L 420 520 L 580 430 L 640 400 L 710 360 L 820 280 L 910 205" fill="none" id="pathTrackActive" opacity="0.85" stroke="#0050cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<!-- Historical GPS Breadcrumbs Nodes -->
+<g fill="#2563eb" opacity="0.65">
+<circle cx="300" cy="705" r="3"></circle>
+<circle cx="330" cy="655" r="3"></circle>
+<circle cx="360" cy="610" r="3"></circle>
+<circle cx="390" cy="565" r="3"></circle>
+<circle cx="420" cy="520" r="3"></circle>
+<circle cx="460" cy="495" r="3"></circle>
+<circle cx="500" cy="470" r="3"></circle>
+<circle cx="540" cy="450" r="3"></circle>
+<circle cx="580" cy="430" r="3"></circle>
+<circle cx="610" cy="415" r="3"></circle>
+</g>
+<!-- Repaired Safe Roadway Node (Green Verification Indicator) -->
+<g class="cursor-pointer" transform="translate(420, 520)">
+<circle cx="0" cy="0" fill="#059669" opacity="0.15" r="14"></circle>
+<circle cx="0" cy="0" fill="#059669" r="7"></circle>
+<path d="M -3 0 L -1 2 L 3 -2" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</g>
+</svg>
+</div>
+<!-- Active Vehicle Animated Fleet Node & Dynamic Radar Halo -->
+<div class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border border-primary/40 pulse-ring-1" id="radarRing1" style="left:64%; top:55.5%;"></div>
+<div class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-primary/30 pulse-ring-2" id="radarRing2" style="left:64%; top:55.5%;"></div>
+<div class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-primary/20 pulse-ring-3" id="radarRing3" style="left:64%; top:55.5%;"></div>
+<div class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full animate-radar overflow-hidden opacity-30" id="radarSweepEl" style="left:64%; top:55.5%; background: conic-gradient(from 0deg at 50% 50%, rgba(0, 80, 203, 0.4) 0deg, rgba(0, 80, 203, 0) 65deg);"></div>
+<!-- The Vehicle Marker Element -->
+<div class="absolute -translate-x-1/2 -translate-y-1/2 z-30 cursor-pointer transition-all duration-75" id="vehicleFleetNode" style="left:64%; top:55.5%;">
+<div class="relative flex flex-col items-center" id="vehicleChassis">
+<!-- Velocity Badge Floating on Car -->
+<div class="px-2 py-0.5 rounded bg-surface-container-lowest/95 border border-primary/40 text-[10px] font-bold text-primary shadow-sm font-label-caps whitespace-nowrap mb-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>
+<span id="vehicleSpeedBadge">52 km/h</span>
+<span class="text-outline">· Unit-A4</span>
+</div>
+<!-- Directional Vehicle Arrow Puck -->
+<div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center shadow-lg border-2 border-white ring-4 ring-primary/25">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-200" id="vehicleArrowIcon" style="transform: rotate(54deg);">navigation</span>
+</div>
+<!-- Real-Time Proximity Alert Tag -->
+<div class="mt-1 hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-caps text-[9px] font-bold tracking-wider shadow-sm animate-bounce flex items-center gap-1" id="vehicleHazardAlertTag">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+<span id="vehicleHazardAlertText">ALERT • POTHOLE 18m</span>
+</div>
+</div>
+</div>
+<!-- Interactive Hazard Markers Layer -->
+<div class="absolute inset-0 pointer-events-none z-20" id="interactiveMarkersLayer">
+<!-- Hazard #RG-8839: GRADE IV CRITICAL (Red) -->
+<div class="absolute pointer-events-auto cursor-pointer beacon-bounce transition-transform hover:scale-110" data-severity="critical" id="pin-RG-8839" onclick="selectMarker('RG-8839')" style="left: 64%; top: 55.5%;">
+<div class="relative -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="absolute w-12 h-12 rounded-full border-2 border-tertiary/70 hazard-halo-red"></div>
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-white flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-[17px]">warning</span>
+</div>
+<div class="mt-1 bg-surface-container-lowest/95 px-2 py-0.5 rounded shadow-sm border border-tertiary/30 font-label-caps text-[10px] text-tertiary font-bold tracking-tight whitespace-nowrap">
+            RG-8839 · 2.84G
+          </div>
+</div>
+</div>
+<!-- Hazard #RG-8842: GRADE III SEVERE (Red-Orange) -->
+<div class="absolute pointer-events-auto cursor-pointer transition-transform hover:scale-110" data-severity="critical" id="pin-RG-8842" onclick="selectMarker('RG-8842')" style="left: 71%; top: 50%;">
+<div class="relative -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="absolute w-10 h-10 rounded-full border border-tertiary/50 hazard-halo-red"></div>
+<div class="w-7 h-7 rounded-full bg-tertiary text-white flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-[15px]">report_problem</span>
+</div>
+<div class="mt-1 bg-surface-container-lowest/95 px-1.5 py-0.5 rounded shadow-sm border border-outline-variant/40 font-label-caps text-[9px] text-tertiary font-bold whitespace-nowrap">
+            RG-8842 · 2.10G
+          </div>
+</div>
+</div>
+<!-- Hazard #RG-8812: GRADE II MODERATE (Amber) -->
+<div class="absolute pointer-events-auto cursor-pointer transition-transform hover:scale-110" data-severity="moderate" id="pin-RG-8812" onclick="selectMarker('RG-8812')" style="left: 78.5%; top: 41.5%;">
+<div class="relative -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="absolute w-9 h-9 rounded-full border border-amber-500/50 hazard-halo-amber"></div>
+<div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+</div>
+<div class="mt-1 bg-surface-container-lowest/95 px-1.5 py-0.5 rounded shadow-sm border border-outline-variant/40 font-label-caps text-[9px] text-amber-700 font-bold whitespace-nowrap">
+            RG-8812 · 1.60G
+          </div>
+</div>
+</div>
+<!-- Hazard #RG-8790: GRADE I MINOR / Breaker (Yellow/Amber) -->
+<div class="absolute pointer-events-auto cursor-pointer transition-transform hover:scale-110" data-severity="minor" id="pin-RG-8790" onclick="selectMarker('RG-8790')" style="left: 82%; top: 38.8%;">
+<div class="relative -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-amber-400 text-on-surface flex items-center justify-center shadow-sm border border-white">
+<span class="material-symbols-outlined text-[12px]">speed</span>
+</div>
+<div class="mt-0.5 bg-surface-container-lowest/90 px-1 py-0.2 rounded shadow-xs text-[9px] text-outline font-medium whitespace-nowrap">
+            RG-8790 · 0.95G
+          </div>
+</div>
+</div>
+<!-- Verified Repair Section Callout -->
+<div class="absolute pointer-events-auto cursor-pointer" style="left: 42%; top: 72.2%;">
+<div class="relative -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="mt-1 bg-surface-container-lowest/95 px-1.5 py-0.5 rounded border border-emerald-300 font-label-caps text-[9px] text-emerald-700 font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-emerald-600">check_circle</span>
+<span>REPAIRED · VAN NESS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Map Controls (Zoom, Orientation, Recenter, Scale) -->
+<div class="absolute right-4 bottom-4 z-20 flex flex-col items-end gap-3 pointer-events-none">
+<!-- Scale Ruler Badge -->
+<div class="pointer-events-auto bg-surface-container-lowest/95 backdrop-blur-md px-2.5 py-1 rounded-md border border-outline-variant/40 shadow-sm flex items-center gap-2">
+<span class="font-telemetry-sm text-[10px] text-outline">0</span>
+<div class="w-16 h-1 bg-outline-variant/60 relative">
+<div class="absolute left-1/2 top-0 w-px h-2 -translate-y-0.5 bg-outline"></div>
+</div>
+<span class="font-telemetry-sm text-[10px] text-outline font-semibold">500m</span>
+</div>
+<!-- Action Button Pill Cluster -->
+<div class="pointer-events-auto flex flex-col bg-surface-container-lowest/95 backdrop-blur-md rounded-lg border border-outline-variant/40 shadow-md overflow-hidden">
+<button class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors border-b border-outline-variant/30" id="btnZoomIn" title="Zoom In">
+<span class="material-symbols-outlined text-[19px]">add</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors border-b border-outline-variant/30" id="btnZoomOut" title="Zoom Out">
+<span class="material-symbols-outlined text-[19px]">remove</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors border-b border-outline-variant/30" id="compassBtn" title="Reset North">
+<span class="material-symbols-outlined text-[19px] text-primary transition-transform duration-300" style="transform: rotate(45deg);">explore</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container active:bg-surface-container-high transition-colors" id="btnRecenter" title="Center On Active Vehicle">
+<span class="material-symbols-outlined text-[19px]">my_location</span>
+</button>
+</div>
+</div>
+<!-- Floating Top-Right Hazard Inspector Panel -->
+<aside class="absolute top-16 right-4 z-20 w-80 sm:w-88 max-w-[calc(100vw-2rem)] bg-surface-container-lowest/95 backdrop-blur-md rounded-xl border border-outline-variant/40 shadow-xl overflow-hidden pointer-events-auto flex flex-col">
+<!-- Inspector Header Ribbon -->
+<div class="px-3.5 py-2.5 bg-surface-container-low border-b border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">crisis_alert</span>
+<span class="font-headline-sm text-[14px] text-on-surface font-bold" id="inspectorTitle">Hazard #RG-8839</span>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold" id="inspectorGradeBadge">
+          GRADE IV CRITICAL
+        </span>
+</div>
+<!-- Inspector Body Content -->
+<div class="p-3.5 flex flex-col gap-3">
+<!-- Physical Location & GPS Coords -->
+<div class="flex flex-col gap-0.5">
+<div class="flex items-start justify-between gap-1">
+<span class="font-body-md text-[13px] font-semibold text-on-surface leading-snug" id="inspectorAddress">
+              4th St &amp; Market Ave, Corridor D
+            </span>
+<span class="font-telemetry-sm text-[11px] text-outline shrink-0" id="inspectorTimeAgo">(32m ago)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-telemetry-sm text-[11px]">
+<span class="font-mono text-outline" id="inspectorCoords">37.7833°N, 122.4167°W</span>
+<span class="text-emerald-700 font-medium">3D Fix (8 Sats)</span>
+</div>
+</div>
+<!-- Telemetry Key Metrics Grid -->
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-low border border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline">PEAK SHOCK</span>
+<span class="font-telemetry-lg text-[15px] font-extrabold text-tertiary" id="inspectorGForce">2.84 G</span>
+<span class="font-body-sm text-[10px] text-outline">MPU6050 Z-ax</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/30 pl-2">
+<span class="font-label-caps text-[10px] text-outline">EST. DEPTH</span>
+<span class="font-telemetry-lg text-[15px] font-extrabold text-on-surface">~5.2 cm</span>
+<span class="font-body-sm text-[10px] text-outline">Severe Void</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/30 pl-2">
+<span class="font-label-caps text-[10px] text-outline">AI CONF</span>
+<span class="font-telemetry-lg text-[15px] font-extrabold text-primary" id="inspectorConfidence">98.6%</span>
+<span class="font-body-sm text-[10px] text-outline">ResNet-18 1D</span>
+</div>
+</div>
+<!-- Z-Axis Waveform Transient Sparkline -->
+<div class="flex flex-col gap-1 p-2 rounded-lg bg-surface-container border border-outline-variant/30">
+<div class="flex items-center justify-between text-[10px] font-label-caps text-outline">
+<span class="flex items-center gap-1 font-semibold text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              TRANSIENT Z-IMPULSE WAVEFORM
+            </span>
+<span class="font-mono">42ms DURATION</span>
+</div>
+<!-- Inline Sparkline Curve (Drop & Rebound) -->
+<div class="h-11 w-full flex items-center justify-center">
+<svg class="w-full h-full" fill="none" viewbox="0 0 240 44" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#c2c6d8" stroke-dasharray="2 2" stroke-width="0.8" x1="0" x2="240" y1="22" y2="22"></line>
+<!-- Nominal ride vibration preceding shock -->
+<path d="M 0 22 Q 15 20 30 22 T 60 21 T 90 23 T 110 22 L 122 7 L 132 38 L 142 16 L 152 26 L 165 22 T 195 21 T 240 22" stroke="#dc2626" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Peak Callout Point -->
+<circle cx="122" cy="7" fill="#dc2626" r="3.5" stroke="#ffffff" stroke-width="1.5"></circle>
+<text fill="#dc2626" font-family="Geist" font-size="8" font-weight="700" x="128" y="10">+2.84G</text>
+</svg>
+</div>
+<div class="flex items-center justify-between text-[10px] font-body-sm text-outline">
+<span>Pass Speed: <strong class="text-on-surface" id="inspectorSpeed">52 km/h</strong></span>
+<span>Recorded: <strong class="text-on-surface font-mono" id="inspectorTimestamp">14:28:12 PST</strong></span>
+</div>
+</div>
+<!-- Action Control Buttons -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-primary-container text-white font-telemetry-sm text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm" id="btnDispatch" onclick="handleDispatch()">
+<span class="material-symbols-outlined text-[16px]" id="dispatchIcon">local_shipping</span>
+<span id="dispatchText">Dispatch Crew</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 text-on-surface transition-colors flex items-center justify-center" title="Mark Verified By Field Team">
+<span class="material-symbols-outlined text-[18px] text-emerald-700">check</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 text-on-surface-variant hover:text-tertiary transition-colors flex items-center justify-center" title="Dismiss / Mark False Positive">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Floating Bottom-Left Telemetry & Collapsible Hazard Queue -->
+<div class="absolute bottom-4 left-4 z-20 flex flex-col sm:flex-row items-stretch sm:items-end gap-3 pointer-events-none max-w-[calc(100vw-2rem)]">
+<!-- Live Vehicle Cockpit Capsule -->
+<div class="pointer-events-auto bg-surface-container-lowest/95 backdrop-blur-md rounded-xl border border-outline-variant/40 shadow-lg p-3 w-64 shrink-0 flex flex-col gap-2">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+<span class="font-headline-sm text-[13px] font-bold text-on-surface">Unit-ESP32-A4</span>
+</div>
+<span class="font-label-caps text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+            MOVING
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-left">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline">TELEMETRY VELOCITY</span>
+<span class="font-telemetry-lg text-[16px] font-bold text-on-surface" id="telemetryBarSpeed">52 km/h</span>
+<span class="font-body-sm text-[10px] text-outline">GPS Smoothed</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline">BEARING &amp; ALT</span>
+<span class="font-telemetry-lg text-[16px] font-bold text-on-surface" id="telemetryBarAltBearing">054° NE</span>
+<span class="font-body-sm text-[10px] text-outline">10.4m MSL</span>
+</div>
+</div>
+<!-- Road Smoothness Status -->
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/20 text-[11px] font-body-sm">
+<span class="text-outline">Corridor Health:</span>
+<span class="font-semibold text-emerald-700 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            94.2% (Smooth IRI)
+          </span>
+</div>
+</div>
+<!-- Nearby Detected Anomalies Queue (Radius 1.5km) -->
+<div class="pointer-events-auto bg-surface-container-lowest/95 backdrop-blur-md rounded-xl border border-outline-variant/40 shadow-lg p-3 w-72 sm:w-80 shrink-0 flex flex-col gap-2">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px] text-outline">near_me</span>
+<span class="font-headline-sm text-[13px] font-bold text-on-surface">Nearby In Radius</span>
+<span class="font-label-caps text-[10px] text-outline">(1.5km)</span>
+</div>
+<span class="font-telemetry-sm text-[10px] text-outline font-semibold">4 TARGETS</span>
+</div>
+<!-- 4 Target Rows -->
+<div class="flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-0.5">
+<!-- Item 1 (Selected RG-8839) -->
+<div class="p-1.5 rounded-lg bg-surface-container-high/60 border-l-4 border-primary flex items-center justify-between cursor-pointer hover:bg-surface-container transition-all" data-hazard-row="RG-8839" onclick="selectMarker('RG-8839')">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-[11px] font-bold text-on-surface truncate">#RG-8839 · 4th &amp; Market</span>
+<span class="font-telemetry-sm text-[10px] text-tertiary">2.84G · Depth 5.2cm</span>
+</div>
+</div>
+<span class="font-label-caps text-[10px] px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-bold shrink-0">TARGET</span>
+</div>
+<!-- Item 2 (RG-8842) -->
+<div class="p-1.5 rounded-lg bg-surface-container/50 flex items-center justify-between cursor-pointer hover:bg-surface-container transition-all" data-hazard-row="RG-8842" onclick="selectMarker('RG-8842')">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-[11px] font-semibold text-on-surface truncate">#RG-8842 · 5th &amp; Mission</span>
+<span class="font-telemetry-sm text-[10px] text-outline">2.10G · Void</span>
+</div>
+</div>
+<span class="font-label-caps text-[10px] text-outline shrink-0">180m</span>
+</div>
+<!-- Item 3 (RG-8812) -->
+<div class="p-1.5 rounded-lg bg-surface-container/50 flex items-center justify-between cursor-pointer hover:bg-surface-container transition-all" data-hazard-row="RG-8812" onclick="selectMarker('RG-8812')">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-[11px] font-semibold text-on-surface truncate">#RG-8812 · Howard &amp; 3rd</span>
+<span class="font-telemetry-sm text-[10px] text-outline">1.60G · Corrugation</span>
+</div>
+</div>
+<span class="font-label-caps text-[10px] text-outline shrink-0">420m</span>
+</div>
+<!-- Item 4 (RG-8790) -->
+<div class="p-1.5 rounded-lg bg-surface-container/50 flex items-center justify-between cursor-pointer hover:bg-surface-container transition-all" data-hazard-row="RG-8790" onclick="selectMarker('RG-8790')">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-2 h-2 rounded-full bg-yellow-500 shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-[11px] font-semibold text-on-surface truncate">#RG-8790 · Pine &amp; Stockton</span>
+<span class="font-telemetry-sm text-[10px] text-outline">0.95G · Bump</span>
+</div>
+</div>
+<span class="font-label-caps text-[10px] text-outline shrink-0">780m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- GPS State Floating Notice Capsule -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant/30 text-[11px] font-body-sm text-outline shadow-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">satellite</span>
+<span>Simulated GPS Data (Demo Mode) • Real RTK-GPS available on hardware link</span>
+</div>
+</div>
+</div></main>
+</div>
+<!-- Embedded Interactive Logic & Real-time Vehicle Engine -->
+<script>
+  // Comprehensive Hazard Data Matrix
+  const hazardsData = {
+    'RG-8839': {
+      id: 'RG-8839',
+      title: 'Hazard #RG-8839',
+      grade: 'GRADE IV CRITICAL',
+      gradeClass: 'bg-error-container text-on-error-container font-bold',
+      address: '4th St & Market Ave, Corridor D',
+      coords: '37.7833°N, 122.4167°W',
+      timestamp: '14:28:12.4 PST',
+      timeAgo: '(32m ago)',
+      confidence: '98.6%',
+      gForce: '2.45 G',
+      gForceColor: 'text-tertiary',
+      speed: '52 km/h'
+    },
+    'RG-8842': {
+      id: 'RG-8842',
+      title: 'Hazard #RG-8842',
+      grade: 'GRADE III SEVERE',
+      gradeClass: 'bg-error-container text-on-error-container font-bold',
+      address: '5th & Mission St, SOMA Sub-Grid',
+      coords: '37.7819°N, 122.4055°W',
+      timestamp: '14:15:02.1 PST',
+      timeAgo: '(45m ago)',
+      confidence: '94.2%',
+      gForce: '2.10 G',
+      gForceColor: 'text-tertiary',
+      speed: '47 km/h'
+    },
+    'RG-8812': {
+      id: 'RG-8812',
+      title: 'Hazard #RG-8812',
+      grade: 'GRADE II MODERATE',
+      gradeClass: 'bg-amber-100 text-amber-800 font-bold',
+      address: 'Howard St & 3rd St Crossway',
+      coords: '37.7858°N, 122.4012°W',
+      timestamp: '13:52:44.8 PST',
+      timeAgo: '(1h 08m ago)',
+      confidence: '89.4%',
+      gForce: '1.60 G',
+      gForceColor: 'text-amber-700',
+      speed: '38 km/h'
+    },
+    'RG-8790': {
+      id: 'RG-8790',
+      title: 'Hazard #RG-8790',
+      grade: 'GRADE I MINOR',
+      gradeClass: 'bg-yellow-100 text-yellow-800 font-bold',
+      address: 'Pine & Stockton Blvd, Nob Hill',
+      coords: '37.7912°N, 122.4081°W',
+      timestamp: '12:30:19.0 PST',
+      timeAgo: '(2h 30m ago)',
+      confidence: '82.1%',
+      gForce: '0.95 G',
+      gForceColor: 'text-yellow-600',
+      speed: '44 km/h'
+    }
+  };
+
+  function selectMarker(id) {
+    const data = hazardsData[id];
+    if (!data) return;
+
+    // Update bottom inspector card
+    const titleEl = document.getElementById('inspectorTitle');
+    if (titleEl) titleEl.textContent = data.title;
+
+    const gradeEl = document.getElementById('inspectorGradeBadge');
+    if (gradeEl) {
+      gradeEl.className = 'font-label-caps text-label-caps px-2 py-0.5 rounded ' + data.gradeClass;
+      gradeEl.textContent = data.grade;
+    }
+
+    const addrEl = document.getElementById('inspectorAddress');
+    if (addrEl) addrEl.textContent = data.address;
+
+    const coordsEl = document.getElementById('inspectorCoords');
+    if (coordsEl) coordsEl.textContent = data.coords;
+
+    const confEl = document.getElementById('inspectorConfidence');
+    if (confEl) confEl.textContent = data.confidence;
+
+    const gForceEl = document.getElementById('inspectorGForce');
+    if (gForceEl) {
+      gForceEl.textContent = data.gForce;
+      gForceEl.className = 'font-telemetry-lg text-[13px] font-extrabold mt-0.5 ' + data.gForceColor;
+    }
+
+    const speedEl = document.getElementById('inspectorSpeed');
+    if (speedEl) speedEl.textContent = data.speed;
+
+    const timeEl = document.getElementById('inspectorTimestamp');
+    if (timeEl) timeEl.textContent = data.timestamp;
+
+    const timeAgoEl = document.getElementById('inspectorTimeAgo');
+    if (timeAgoEl) timeAgoEl.textContent = data.timeAgo;
+
+    // Reset dispatch button
+    const btn = document.getElementById('btnDispatch');
+    const text = document.getElementById('dispatchText');
+    const icon = document.getElementById('dispatchIcon');
+    if (btn && text && icon) {
+      text.textContent = 'Dispatch Crew';
+      icon.textContent = 'local_shipping';
+      btn.className = 'px-3 py-1 rounded-lg bg-primary hover:bg-primary-container text-white font-telemetry-sm text-telemetry-sm flex items-center gap-1 transition-all shadow-sm';
+    }
+
+    // Highlight row in list
+    const rows = document.querySelectorAll('[data-hazard-row]');
+    rows.forEach(r => {
+      if (r.getAttribute('data-hazard-row') === id) {
+        r.classList.add('bg-surface-container-high/60', 'border-l-4', 'border-primary');
+        r.classList.remove('bg-surface-container/50');
+      } else {
+        r.classList.remove('bg-surface-container-high/60', 'border-l-4', 'border-primary', 'border-tertiary');
+        r.classList.add('bg-surface-container/50');
+      }
+    });
+  }
+
+  function handleDispatch() {
+    const btn = document.getElementById('btnDispatch');
+    const text = document.getElementById('dispatchText');
+    const icon = document.getElementById('dispatchIcon');
+    if (!btn || !text || !icon) return;
+
+    text.textContent = 'Routing Crew #04...';
+    icon.textContent = 'autorenew';
+    icon.classList.add('animate-spin');
+
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+      icon.textContent = 'done_all';
+      text.textContent = 'Crew Dispatched!';
+      btn.classList.remove('bg-primary');
+      btn.classList.add('bg-emerald-600', 'text-white');
+    }, 850);
+  }
+
+  // AI Confidence slider
+  const slider = document.getElementById('confSlider');
+  const sliderVal = document.getElementById('confValue');
+  const hazardCount = document.getElementById('hazardCount');
+  if (slider && sliderVal) {
+    slider.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      sliderVal.textContent = '>' + val + '%';
+      const computedHazards = Math.round(348 - ((val - 70) * 8.5));
+      if (hazardCount) hazardCount.textContent = computedHazards;
+
+      const pinMinor = document.getElementById('pin-RG-8790');
+      const pinMod = document.getElementById('pin-RG-8812');
+      if (pinMinor) pinMinor.style.opacity = val > 82 ? '0.2' : '1';
+      if (pinMod) pinMod.style.opacity = val > 90 ? '0.35' : '1';
+    });
+  }
+
+  // Severity Filter
+  const severityFilter = document.getElementById('severityFilter');
+  if (severityFilter) {
+    severityFilter.addEventListener('change', (e) => {
+      const val = e.target.value;
+      const allPins = document.querySelectorAll('#interactiveMarkersLayer > div[data-severity]');
+      allPins.forEach(pin => {
+        const pinSev = pin.getAttribute('data-severity');
+        if (val === 'all' || val === pinSev) {
+          pin.style.display = 'block';
+        } else {
+          pin.style.display = 'none';
+        }
+      });
+      if (hazardCount) {
+        hazardCount.textContent = val === 'all' ? '348' : (val === 'critical' ? '184' : (val === 'moderate' ? '112' : '52'));
+      }
+    });
+  }
+
+  // Layer buttons
+  const layerButtons = document.querySelectorAll('#layerButtonsGroup button');
+  const heatmapLayer = document.getElementById('heatmapLayerSvg');
+  const pathTrackActive = document.getElementById('pathTrackActive');
+  const mapTileBase = document.getElementById('mapTileBase');
+
+  layerButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      layerButtons.forEach(b => {
+        b.classList.remove('bg-primary', 'text-white', 'shadow-sm');
+        b.classList.add('hover:bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-white', 'shadow-sm');
+      btn.classList.remove('hover:bg-surface-container', 'text-on-surface-variant');
+
+      const layer = btn.getAttribute('data-layer');
+      if (layer === 'heatmap') {
+        if (heatmapLayer) heatmapLayer.style.opacity = '0.9';
+        if (pathTrackActive) pathTrackActive.style.opacity = '0.2';
+      } else if (layer === 'path') {
+        if (heatmapLayer) heatmapLayer.style.opacity = '0.15';
+        if (pathTrackActive) pathTrackActive.style.opacity = '1';
+      } else if (layer === 'satellite') {
+        if (mapTileBase) mapTileBase.style.filter = 'contrast(1.25) brightness(0.95)';
+      } else {
+        if (heatmapLayer) heatmapLayer.style.opacity = '0.6';
+        if (pathTrackActive) pathTrackActive.style.opacity = '1';
+        if (mapTileBase) mapTileBase.style.filter = 'brightness(1.08) saturate(0.9)';
+      }
+    });
+  });
+
+  // Zoom and Recenter Controls
+  const btnZoomIn = document.getElementById('btnZoomIn');
+  const btnZoomOut = document.getElementById('btnZoomOut');
+  const btnRecenter = document.getElementById('btnRecenter');
+  const compassBtn = document.getElementById('compassBtn');
+
+  if (btnZoomIn && mapTileBase) {
+    btnZoomIn.addEventListener('click', () => {
+      const cur = parseFloat(mapTileBase.getAttribute('data-scale') || '1');
+      const next = Math.min(cur + 0.15, 1.6);
+      mapTileBase.setAttribute('data-scale', next);
+      mapTileBase.style.transform = `scale(${next})`;
+    });
+  }
+  if (btnZoomOut && mapTileBase) {
+    btnZoomOut.addEventListener('click', () => {
+      const cur = parseFloat(mapTileBase.getAttribute('data-scale') || '1');
+      const next = Math.max(cur - 0.15, 0.85);
+      mapTileBase.setAttribute('data-scale', next);
+      mapTileBase.style.transform = `scale(${next})`;
+    });
+  }
+  if (btnRecenter && mapTileBase) {
+    btnRecenter.addEventListener('click', () => {
+      mapTileBase.setAttribute('data-scale', '1');
+      mapTileBase.style.transform = 'scale(1)';
+      selectMarker('RG-8839');
+    });
+  }
+  if (compassBtn) {
+    compassBtn.addEventListener('click', () => {
+      const icon = compassBtn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.style.transform = 'rotate(0deg)';
+        setTimeout(() => { icon.style.transform = 'rotate(45deg)'; }, 300);
+      }
+    });
+  }
+
+  // UTC clock ticker
+  const utcClock = document.getElementById('utcClock');
+  if (utcClock) {
+    setInterval(() => {
+      const now = new Date();
+      const h = String(now.getUTCHours()).padStart(2, '0');
+      const m = String(now.getUTCMinutes()).padStart(2, '0');
+      const s = String(now.getUTCSeconds()).padStart(2, '0');
+      const ms = Math.floor(now.getUTCMilliseconds() / 100);
+      utcClock.textContent = `UTC ${h}:${m}:${s}.${ms}`;
+    }, 200);
+  }
+
+  // Continuous Natural Real-Time Vehicle Engine
+  const corridorWaypoints = [
+    { x: 300, y: 705, lat: 37.7490, lon: -122.4278, alt: 28.4 },
+    { x: 420, y: 520, lat: 37.7665, lon: -122.4205, alt: 22.1 },
+    { x: 580, y: 430, lat: 37.7788, lon: -122.4172, alt: 16.5 },
+    { x: 640, y: 400, lat: 37.7833, lon: -122.4167, alt: 14.2 },
+    { x: 710, y: 360, lat: 37.7885, lon: -122.4083, alt: 12.1 },
+    { x: 820, y: 280, lat: 37.7985, lon: -122.3995, alt: 8.4 },
+    { x: 910, y: 205, lat: 37.8075, lon: -122.4105, alt: 5.2 }
+  ];
+
+  let totalCorridorLength = 0;
+  const segments = [];
+  for (let i = 0; i < corridorWaypoints.length - 1; i++) {
+    const p1 = corridorWaypoints[i];
+    const p2 = corridorWaypoints[i + 1];
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const len = Math.hypot(dx, dy);
+    let headingDeg = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
+    if (headingDeg < 0) headingDeg += 360;
+    segments.push({
+      p1, p2, dx, dy, len,
+      startDist: totalCorridorLength,
+      endDist: totalCorridorLength + len,
+      heading: headingDeg
+    });
+    totalCorridorLength += len;
+  }
+
+  let currentDistance = segments[2].endDist * 0.95;
+  let travelDirection = 1;
+  let lastTimestamp = performance.now();
+  const realCarSpeedBase = 46;
+
+  const vehicleFleetNode = document.getElementById('vehicleFleetNode');
+  const vehicleChassis = document.getElementById('vehicleChassis');
+  const vehicleArrowIcon = document.getElementById('vehicleArrowIcon');
+  const vehicleSpeedBadge = document.getElementById('vehicleSpeedBadge');
+  const telemetryBarSpeed = document.getElementById('telemetryBarSpeed');
+  const telemetryBarCoords = document.getElementById('telemetryBarCoords');
+  const telemetryBarAltBearing = document.getElementById('telemetryBarAltBearing');
+  const traversedPathTrack = document.getElementById('traversedPathTrack');
+  const radarSweepEl = document.getElementById('radarSweepEl');
+  const radarRing1 = document.getElementById('radarRing1');
+  const radarRing2 = document.getElementById('radarRing2');
+  const radarRing3 = document.getElementById('radarRing3');
+  const vehicleHazardAlertTag = document.getElementById('vehicleHazardAlertTag');
+  const vehicleHazardAlertText = document.getElementById('vehicleHazardAlertText');
+
+  function getBearingCardinal(deg) {
+    const val = Math.floor((deg / 22.5) + 0.5) % 16;
+    const arr = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+    return arr[val] || 'NE';
+  }
+
+  function updateVehiclePhysics(now) {
+    if (!lastTimestamp) lastTimestamp = now;
+    const deltaSec = (now - lastTimestamp) / 1000;
+    lastTimestamp = now;
+
+    if (deltaSec > 0 && deltaSec < 0.5) {
+      currentDistance += travelDirection * realCarSpeedBase * deltaSec;
+
+      if (currentDistance >= totalCorridorLength) {
+        currentDistance = totalCorridorLength;
+        travelDirection = -1;
+      } else if (currentDistance <= 0) {
+        currentDistance = 0;
+        travelDirection = 1;
+      }
+
+      let activeSeg = segments[0];
+      for (let i = 0; i < segments.length; i++) {
+        if (currentDistance >= segments[i].startDist && currentDistance <= segments[i].endDist) {
+          activeSeg = segments[i];
+          break;
+        }
+      }
+      if (currentDistance >= totalCorridorLength) {
+        activeSeg = segments[segments.length - 1];
+      }
+
+      const segProgress = (currentDistance - activeSeg.startDist) / (activeSeg.len || 1);
+      const curX = activeSeg.p1.x + activeSeg.dx * segProgress;
+      const curY = activeSeg.p1.y + activeSeg.dy * segProgress;
+
+      let effectiveHeading = activeSeg.heading;
+      if (travelDirection < 0) effectiveHeading = (effectiveHeading + 180) % 360;
+
+      const curLat = activeSeg.p1.lat + (activeSeg.p2.lat - activeSeg.p1.lat) * segProgress;
+      const curLon = activeSeg.p1.lon + (activeSeg.p2.lon - activeSeg.p1.lon) * segProgress;
+      const curAlt = activeSeg.p1.alt + (activeSeg.p2.alt - activeSeg.p1.alt) * segProgress;
+
+      const dynamicSpeed = Math.round(53 + Math.sin(now * 0.0018) * 2.1);
+
+      const pctX = ((curX / 1000) * 100).toFixed(3);
+      const pctY = ((curY / 720) * 100).toFixed(3);
+
+      if (vehicleFleetNode) {
+        vehicleFleetNode.style.left = `${pctX}%`;
+        vehicleFleetNode.style.top = `${pctY}%`;
+      }
+      if (radarSweepEl) {
+        radarSweepEl.style.left = `${pctX}%`;
+        radarSweepEl.style.top = `${pctY}%`;
+      }
+      if (radarRing1) {
+        radarRing1.style.left = `${pctX}%`;
+        radarRing1.style.top = `${pctY}%`;
+      }
+      if (radarRing2) {
+        radarRing2.style.left = `${pctX}%`;
+        radarRing2.style.top = `${pctY}%`;
+      }
+      if (radarRing3) {
+        radarRing3.style.left = `${pctX}%`;
+        radarRing3.style.top = `${pctY}%`;
+      }
+
+      if (vehicleArrowIcon) {
+        vehicleArrowIcon.style.transform = `rotate(${Math.round(effectiveHeading)}deg)`;
+      }
+
+      if (vehicleSpeedBadge) {
+        vehicleSpeedBadge.textContent = `${dynamicSpeed} km/h`;
+      }
+
+      const cardinal = getBearingCardinal(effectiveHeading);
+      if (telemetryBarSpeed) telemetryBarSpeed.textContent = `${dynamicSpeed} km/h`;
+      if (telemetryBarCoords) telemetryBarCoords.textContent = `${Math.abs(curLat).toFixed(4)}° N`;
+      if (telemetryBarAltBearing) telemetryBarAltBearing.textContent = `${curAlt.toFixed(1)}m MSL`;
+
+      // Traversed trail
+      if (traversedPathTrack) {
+        let d = `M ${corridorWaypoints[0].x} ${corridorWaypoints[0].y}`;
+        for (let i = 0; i < corridorWaypoints.length; i++) {
+          const pt = corridorWaypoints[i];
+          if (activeSeg.p2 === pt) {
+            d += ` L ${curX.toFixed(1)} ${curY.toFixed(1)}`;
+            break;
+          } else if (segments[i] && currentDistance > segments[i].startDist) {
+            d += ` L ${corridorWaypoints[i + 1].x} ${corridorWaypoints[i + 1].y}`;
+          }
+        }
+        traversedPathTrack.setAttribute('d', d);
+      }
+
+      // Proximity alert near critical pothole (640, 400)
+      const dist = Math.hypot(curX - 640, curY - 400);
+      if (dist < 55) {
+        if (vehicleHazardAlertTag) {
+          vehicleHazardAlertTag.classList.remove('hidden');
+          const estMeters = Math.max(8, Math.round(dist * 0.9));
+          vehicleHazardAlertText.textContent = `ALERT • POTHOLE ${estMeters}m`;
+        }
+      } else {
+        if (vehicleHazardAlertTag) vehicleHazardAlertTag.classList.add('hidden');
+      }
+    }
+
+    requestAnimationFrame(updateVehiclePhysics);
+  }
+
+  requestAnimationFrame(updateVehiclePhysics);
+</script>
+</body></html>

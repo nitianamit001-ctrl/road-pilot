@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-container":"#5bb8fe","on-secondary-fixed":"#001d31","on-tertiary":"#ffffff","background":"#f9f9ff","on-secondary-fixed-variant":"#004b73","error-container":"#ffdad6","surface-tint":"#0054d6","on-tertiary-container":"#fff6f5","inverse-primary":"#b3c5ff","surface-container-low":"#f0f3ff","on-primary-container":"#f8f7ff","primary-fixed":"#dae1ff","on-error-container":"#93000a","surface-dim":"#cfdaf2","on-primary":"#ffffff","primary-fixed-dim":"#b3c5ff","inverse-surface":"#263143","on-surface":"#111c2d","on-secondary-container":"#00476e","on-tertiary-fixed-variant":"#93000b","inverse-on-surface":"#ecf1ff","on-secondary":"#ffffff","tertiary-fixed-dim":"#ffb4ab","tertiary-fixed":"#ffdad6","on-tertiary-fixed":"#410002","surface-container-high":"#dee8ff","surface-container-lowest":"#ffffff","surface-variant":"#d8e3fb","on-primary-fixed":"#001849","primary-container":"#0066ff","primary":"#0050cb","surface-bright":"#f9f9ff","on-error":"#ffffff","tertiary-container":"#dc2626","surface-container":"#e7eeff","surface-container-highest":"#d8e3fb","on-primary-fixed-variant":"#003fa4","secondary-fixed":"#cce5ff","on-background":"#111c2d","tertiary":"#b70011","outline-variant":"#c2c6d8","outline":"#727687","on-surface-variant":"#424656","surface":"#f9f9ff","secondary":"#006398","secondary-fixed-dim":"#93ccff","error":"#ba1a1a"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{},"fontFamily":{"headline":["Geist"],"display":["Geist"],"body":["Inter"],"label":["Geist"]},"fontSize":{}}}}</script></head><body class="bg-background font-body text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-16 px-5 flex items-center gap-3 bg-surface-container-lowest"><img alt="A production-ready favicon and app icon for 'RoadGuard AI' intelligent road monitoring platform. A clean, recognizable, minimalist emblem featuring a high-tech stylized shield fused with a glowing road path vector or GPS telemetry pulse. Full-bleed background with a sleek deep obsidian-navy and electric blue gradient (#0050cb to #070d19) filling the entire canvas edge-to-edge with no rounded borders, no squircle container, and no margins. The central motif is rendered in crisp vibrant cobalt blue, cyan, and subtle neon pulse accents. Vector graphic clarity, high optical contrast, modern tech precision, SVG aesthetic." class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XpOZ5FUTZ3L4OYVY48t4ln1QVXauRdj0dPhq2cFWAXgyYH31z_LuZk3Hip_z27IUbZbxcTKIwxBrrk-bo_JGx49wGWW8x-Bt2dxbJ6UrDXhfth8O4O3d2UAUAEW3VFxIhpTKvMMG9uirm3Pl5BDgBDZJjUnjnwH9TuUx9XcCvboW67JIW0tlAllUu6v02FA19_M7WlKnJm46bm7_4sxsVAnM8BfpaZyAotl8jSEkd4dgng71eATkqhLQ"/><div class="flex flex-col"><span class="font-headline font-bold text-sm tracking-tight text-on-surface">RoadGuard AI</span><span class="text-[10px] font-label uppercase tracking-widest text-outline">Core Telemetry</span></div></div><div class="px-4 py-2"><p class="text-[10px] font-label font-semibold uppercase tracking-wider text-outline px-3 mb-2">Operations Console</p><nav class="space-y-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="live-monitoring" href="#"><span class="material-symbols-outlined text-[20px]">videocam</span><span>Live Monitoring</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="pothole-map" href="#"><span class="material-symbols-outlined text-[20px]">map</span><span>Pothole Map</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="ai-analytics" href="#"><span class="material-symbols-outlined text-[20px]">neurology</span><span>AI Analytics</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="road-health" href="#"><span class="material-symbols-outlined text-[20px]">healing</span><span>Road Health</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="detection-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>Detection History</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="devices" href="#"><span class="material-symbols-outlined text-[20px]">router</span><span>Devices</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">assessment</span><span>Reports</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div></div><div class="p-4 bg-surface-container-low"><div class="p-3 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-2"><div class="flex items-center justify-between"><span class="text-[11px] font-label font-bold uppercase tracking-wider text-outline">MPU6050 Accel</span><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span></div><div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]"><div class="bg-surface-container-low py-1 rounded"><span class="block text-[9px] text-outline">X</span><span class="font-semibold text-on-surface">+0.04g</span></div><div class="bg-surface-container-low py-1 rounded"><span class="block text-[9px] text-outline">Y</span><span class="font-semibold text-on-surface">-0.02g</span></div><div class="bg-surface-container-low py-1 rounded"><span class="block text-[9px] text-outline">Z</span><span class="font-semibold text-on-surface">+0.98g</span></div></div><div class="flex items-center justify-between pt-1 text-[10px] text-on-surface-variant font-label"><span>Sampling Rate</span><span class="font-mono font-medium text-secondary">100 Hz</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="relative w-full max-w-sm"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-xs rounded-lg placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search telemetry, cameras, anomalies..." type="text"/></div><div class="hidden xl:flex items-center gap-2"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface text-xs font-label"><span class="h-2 w-2 rounded-full bg-secondary"></span><span class="text-[11px] font-medium text-secondary">System Online</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-xs font-label"><span class="material-symbols-outlined text-[14px] text-secondary">memory</span><span class="text-[11px] font-medium">Edge TPU Active</span></div><div class="px-2 py-0.5 rounded text-[10px] font-label font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant">Simulated</div></div></div><div class="flex items-center gap-4"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-tertiary-container"></span></button><div class="h-8 w-px bg-surface-container-high"></div><div class="flex items-center gap-3"><div class="text-right hidden sm:block"><div class="text-xs font-semibold text-on-surface font-headline">Alex Mercer</div><div class="text-[11px] text-on-surface-variant font-label">Senior Fleet Engineer</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-background w-full px-8"><div class="flex flex-col w-full pb-10">
+<!-- Top Telemetry & Model Metadata Bar -->
+<section class="mb-5 flex flex-col gap-4">
+<!-- Simulated Benchmark Notice Strip -->
+<div class="flex items-center justify-between px-3.5 py-1.5 rounded-lg bg-surface-container-high/60">
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-primary">DEMO / SIMULATED BENCHMARK DATA</span>
+<span class="text-[11px] font-body text-outline">• Offline Validation Set (N=12,859 continuous frames)</span>
+</div>
+<div class="flex items-center gap-3 text-[11px] font-label text-on-surface-variant">
+<span class="flex items-center gap-1 font-mono text-[10px] bg-surface-container-lowest px-2 py-0.5 rounded shadow-sm">
+<span class="material-symbols-outlined text-[13px] text-secondary">memory</span>
+          INT8 Symmetric Quants
+        </span>
+<span class="font-mono text-[10px] text-outline">HASH: 9e4f2a71d8</span>
+</div>
+</div>
+<!-- Main Title & Operational Actions Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h1 class="text-2xl font-headline font-bold tracking-tight text-on-surface">AI Analytics & Model Performance</h1>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-primary-fixed text-on-primary-fixed">v2.4-int8</span>
+</div>
+<p class="text-xs text-on-surface-variant font-body mt-0.5">
+          Evaluation telemetry, INT8 quantization benchmarks, and edge inference diagnostics.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface text-xs font-label font-medium shadow-sm hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">download</span>
+<span>Model Export (.tflite / .h)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container text-xs font-label font-semibold shadow-sm hover:bg-primary transition-all" id="run-benchmark-btn" type="button">
+<span class="material-symbols-outlined text-[16px] animate-spin-reverse hidden" id="bench-spinner">autorenew</span>
+<span class="material-symbols-outlined text-[16px]" id="bench-icon">speed</span>
+<span id="bench-label">Run Edge Benchmark</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Micro-Badges Rail -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+<div class="p-2.5 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div>
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">Active Architecture</span>
+<span class="text-xs font-headline font-bold text-on-surface truncate block">ResNet-18 1D-CNN</span>
+</div>
+<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-container-high text-on-secondary-container">TFLite Micro</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div>
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">Deployment Status</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="h-2 w-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-semibold text-on-surface">18 Nodes Synced</span>
+</div>
+</div>
+<span class="text-[10px] font-mono text-outline">100% Fleets</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div>
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">Quantization Depth</span>
+<span class="text-xs font-headline font-bold text-on-surface">INT8 Weights + Activations</span>
+</div>
+<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-container text-secondary">42.4 KB ROM</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div>
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">Last Offline Validation</span>
+<span class="text-xs font-headline font-bold text-on-surface">Oct 24, 2024</span>
+</div>
+<span class="text-[10px] font-label text-outline">N=12,859</span>
+</div>
+</div>
+</section>
+<!-- Interactive 3-Tab Control Strip & Filter Bar -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5 p-1.5 rounded-lg bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-1 bg-surface-container-high/60 p-1 rounded-md">
+<button class="tab-pill px-4 py-1.5 rounded text-xs font-label font-bold tracking-tight transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center gap-2" data-tab="perf">
+<span class="material-symbols-outlined text-[15px]">insights</span>
+<span>Model Performance</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-primary text-on-primary">Active</span>
+</button>
+<button class="tab-pill px-4 py-1.5 rounded text-xs font-label font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2" data-tab="inference">
+<span class="material-symbols-outlined text-[15px]">analytics</span>
+<span>Inference Analysis</span>
+</button>
+<button class="tab-pill px-4 py-1.5 rounded text-xs font-label font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2" data-tab="edge">
+<span class="material-symbols-outlined text-[15px]">developer_board</span>
+<span>Edge Diagnostics</span>
+</button>
+</div>
+<!-- Slice and Model Selector Pickers -->
+<div class="flex items-center gap-2 px-1">
+<div class="flex items-center gap-1.5">
+<label class="text-[11px] font-label font-bold uppercase tracking-wider text-outline" for="model-selector">Model:</label>
+<select class="bg-surface-container-lowest text-xs font-label text-on-surface px-2.5 py-1 rounded shadow-sm focus:outline-none" id="model-selector">
+<option>ResNet-18 1D-CNN (Current - INT8)</option>
+<option>MobileNet-1D v1.2 (Archive FP32)</option>
+<option>DenseNet-1D v0.9 (Experimental)</option>
+</select>
+</div>
+<div class="flex items-center gap-1.5">
+<label class="text-[11px] font-label font-bold uppercase tracking-wider text-outline" for="slice-selector">Surface:</label>
+<select class="bg-surface-container-lowest text-xs font-label text-on-surface px-2.5 py-1 rounded shadow-sm focus:outline-none" id="slice-selector">
+<option>All Surfaces (N=12,859)</option>
+<option>Asphalt Corridor (N=8,420)</option>
+<option>Concrete Highway (N=3,110)</option>
+<option>Gravel & Unpaved (N=1,329)</option>
+</select>
+</div>
+</div>
+</section>
+<!-- TAB 1: MODEL PERFORMANCE (DEFAULT ACTIVE VIEW) -->
+<div class="tab-view flex flex-col gap-5" id="tab-perf-panel">
+<!-- Top 4 Primary KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+<!-- KPI 1: Accuracy -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-outline">Accuracy</span>
+<span class="flex items-center gap-0.5 text-[11px] font-label font-bold px-1.5 py-0.5 rounded bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+            +0.6% vs v1.3
+          </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold tracking-tight text-on-surface tabular-nums">96.8%</span>
+<span class="text-[11px] font-mono text-outline">top-1</span>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Validation Set</span>
+<span class="font-mono text-on-surface font-medium">N=12,859</span>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 96.8%"></div>
+</div>
+</div>
+<!-- KPI 2: Precision -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-outline">Macro Precision</span>
+<span class="text-[11px] font-label font-bold px-1.5 py-0.5 rounded bg-surface-container text-secondary">
+            Nominal
+          </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold tracking-tight text-on-surface tabular-nums">96.1%</span>
+<span class="text-[11px] font-mono text-outline">μ-prec</span>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>False Positive Rate</span>
+<span class="font-mono text-on-surface font-medium">1.28%</span>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 96.1%"></div>
+</div>
+</div>
+<!-- KPI 3: Recall (Sensitivity) -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-outline">Recall (Sensitivity)</span>
+<span class="text-[11px] font-label font-bold px-1.5 py-0.5 rounded bg-error-container text-on-error-container">
+            Crit-Safe 96.5%
+          </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold tracking-tight text-on-surface tabular-nums">94.8%</span>
+<span class="text-[11px] font-mono text-outline">macro</span>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Pothole Class Recall</span>
+<span class="font-mono text-tertiary-container font-semibold">96.5%</span>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 94.8%"></div>
+</div>
+</div>
+<!-- KPI 4: F1-Score -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-outline">Macro F1-Score</span>
+<span class="text-[11px] font-label font-bold px-1.5 py-0.5 rounded bg-surface-container text-primary">
+            Harmonic Mean
+          </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold tracking-tight text-on-surface tabular-nums">0.954</span>
+<span class="text-[11px] font-mono text-outline">score</span>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Class Balance</span>
+<span class="font-mono text-on-surface font-medium">Focal Loss-Tuned</span>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 95.4%"></div>
+</div>
+</div>
+</div>
+<!-- Main Split Grid: Confusion Matrix & Class Breakdown -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+<!-- Left Column: Multi-Class Confusion Matrix (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between pb-3">
+<div>
+<h2 class="text-sm font-headline font-bold text-on-surface">Multi-Class Confusion Matrix</h2>
+<span class="text-[11px] font-body text-outline">Evaluation cohort validation set: N=12,859 continuous spatial temporal events</span>
+</div>
+<div class="flex items-center gap-1.5 text-[10px] font-mono text-on-surface-variant bg-surface-container-low px-2 py-1 rounded">
+<span class="h-2 w-2 rounded-full bg-primary-container"></span>
+              Diagonal = True Positive
+            </div>
+</div>
+<!-- Heatmap Matrix Table -->
+<div class="overflow-x-auto pt-2">
+<div class="min-w-[480px]">
+<div class="grid grid-cols-5 text-center text-[10px] font-label font-bold uppercase tracking-wider text-outline pb-2">
+<div class="text-left pl-2">True \ Pred</div>
+<div class="text-on-surface">Normal</div>
+<div class="text-tertiary-container">Pothole (Crit)</div>
+<div class="text-on-surface">Speed Break</div>
+<div class="text-on-surface">Rough Road</div>
+</div>
+<!-- Row 1: Normal Road -->
+<div class="grid grid-cols-5 gap-1.5 py-1 text-xs items-center font-mono">
+<div class="font-label text-[11px] font-semibold text-on-surface pl-2 text-left truncate">
+                  Normal Road
+                  <span class="block text-[9px] font-normal text-outline">N=8,570</span>
+</div>
+<div class="p-2.5 rounded bg-primary-fixed/60 text-on-primary-fixed font-bold text-center">
+                  8,420
+                  <span class="block text-[9px] font-medium text-secondary">98.2% TP</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  42
+                  <span class="block text-[9px] text-outline">0.5% FP</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low text-on-surface-variant text-center">
+                  23
+                  <span class="block text-[9px] text-outline">0.3%</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  85
+                  <span class="block text-[9px] text-outline">1.0%</span>
+</div>
+</div>
+<!-- Row 2: Pothole (Crit) -->
+<div class="grid grid-cols-5 gap-1.5 py-1 text-xs items-center font-mono">
+<div class="font-label text-[11px] font-semibold text-tertiary-container pl-2 text-left truncate">
+                  Pothole (Crit)
+                  <span class="block text-[9px] font-normal text-outline">N=1,461</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  18
+                  <span class="block text-[9px] text-tertiary">1.2% FN</span>
+</div>
+<div class="p-2.5 rounded bg-error-container text-on-error-container font-bold text-center">
+                  1,410
+                  <span class="block text-[9px] font-semibold text-tertiary">96.5% TP</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low text-on-surface-variant text-center">
+                  21
+                  <span class="block text-[9px] text-outline">1.4%</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  12
+                  <span class="block text-[9px] text-outline">0.8%</span>
+</div>
+</div>
+<!-- Row 3: Speed Breaker -->
+<div class="grid grid-cols-5 gap-1.5 py-1 text-xs items-center font-mono">
+<div class="font-label text-[11px] font-semibold text-on-surface pl-2 text-left truncate">
+                  Speed Breaker
+                  <span class="block text-[9px] font-normal text-outline">N=1,015</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low text-on-surface-variant text-center">
+                  8
+                  <span class="block text-[9px] text-outline">0.8%</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  14
+                  <span class="block text-[9px] text-outline">1.4%</span>
+</div>
+<div class="p-2.5 rounded bg-secondary-fixed text-on-secondary-fixed font-bold text-center">
+                  982
+                  <span class="block text-[9px] font-medium text-secondary">97.1% TP</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low text-on-surface-variant text-center">
+                  11
+                  <span class="block text-[9px] text-outline">1.1%</span>
+</div>
+</div>
+<!-- Row 4: Rough Road -->
+<div class="grid grid-cols-5 gap-1.5 py-1 text-xs items-center font-mono">
+<div class="font-label text-[11px] font-semibold text-on-surface pl-2 text-left truncate">
+                  Rough Road
+                  <span class="block text-[9px] font-normal text-outline">N=1,956</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  64
+                  <span class="block text-[9px] text-outline">3.3%</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  28
+                  <span class="block text-[9px] text-outline">1.4%</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container text-on-surface-variant text-center">
+                  19
+                  <span class="block text-[9px] text-outline">1.0%</span>
+</div>
+<div class="p-2.5 rounded bg-primary-fixed/60 text-on-primary-fixed font-bold text-center">
+                  1,845
+                  <span class="block text-[9px] font-medium text-secondary">94.2% TP</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-outline font-label bg-surface-container-low/60 p-2.5 rounded">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary">info</span>
+              Diagonal indicates True Positive density. Off-diagonal reveals classification leakage.
+            </span>
+<span class="font-mono text-on-surface-variant text-[10px]">Total Misses: 342 (2.66%)</span>
+</div>
+</div>
+<!-- Interactive Heatmap Cell Inspection Trigger Notice -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">touch_app</span>
+<span class="text-xs font-label text-on-surface">Click matrix cells to inspect sensor raw traces for false-positive samples.</span>
+</div>
+<span class="text-[10px] font-mono text-outline">Inspector Ready</span>
+</div>
+</div>
+<!-- Right Column: Per-Class Performance & Architecture Summary (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<!-- Card 1: Per-Class Performance Comparison -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between pb-3">
+<h2 class="text-sm font-headline font-bold text-on-surface">Per-Class Metrics Comparison</h2>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Prec / Rec / F1</span>
+</div>
+<div class="space-y-3.5 pt-1">
+<!-- Normal Road Class -->
+<div class="space-y-1">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="font-semibold text-on-surface">Normal Road</span>
+<span class="font-mono text-[11px] text-on-surface-variant">98.9% P | 98.2% R | 98.5% F1</span>
+</div>
+<div class="grid grid-cols-3 gap-1 h-2 bg-surface-container-low rounded-full overflow-hidden p-0.5">
+<div class="bg-primary rounded-full" style="width: 98.9%"></div>
+<div class="bg-secondary rounded-full" style="width: 98.2%"></div>
+<div class="bg-primary-container rounded-full" style="width: 98.5%"></div>
+</div>
+</div>
+<!-- Pothole Class (Critical Highlight) -->
+<div class="p-2.5 rounded-lg bg-error-container/30 space-y-1.5">
+<div class="flex items-center justify-between text-xs font-label">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container">warning</span>
+<span class="font-bold text-tertiary-container">Pothole (Critical Class)</span>
+</div>
+<span class="font-mono text-[11px] font-bold text-tertiary-container">94.4% P | 96.5% R | 95.4% F1</span>
+</div>
+<div class="grid grid-cols-3 gap-1 h-2 bg-surface-container-low rounded-full overflow-hidden p-0.5">
+<div class="bg-tertiary-container rounded-full" style="width: 94.4%"></div>
+<div class="bg-tertiary rounded-full" style="width: 96.5%"></div>
+<div class="bg-tertiary-container rounded-full" style="width: 95.4%"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] text-on-surface-variant pt-0.5">
+<span>False-Negatives Prioritized: 18 / 1,461</span>
+<span class="font-mono font-medium text-secondary">Zero High-Severity Misses</span>
+</div>
+</div>
+<!-- Speed Breaker Class -->
+<div class="space-y-1">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="font-semibold text-on-surface">Speed Breaker</span>
+<span class="font-mono text-[11px] text-on-surface-variant">94.6% P | 97.1% R | 95.8% F1</span>
+</div>
+<div class="grid grid-cols-3 gap-1 h-2 bg-surface-container-low rounded-full overflow-hidden p-0.5">
+<div class="bg-primary rounded-full" style="width: 94.6%"></div>
+<div class="bg-secondary rounded-full" style="width: 97.1%"></div>
+<div class="bg-primary-container rounded-full" style="width: 95.8%"></div>
+</div>
+</div>
+<!-- Rough Road Class -->
+<div class="space-y-1">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="font-semibold text-on-surface">Rough Road / Pavement</span>
+<span class="font-mono text-[11px] text-on-surface-variant">94.5% P | 94.2% R | 94.3% F1</span>
+</div>
+<div class="grid grid-cols-3 gap-1 h-2 bg-surface-container-low rounded-full overflow-hidden p-0.5">
+<div class="bg-primary rounded-full" style="width: 94.5%"></div>
+<div class="bg-secondary rounded-full" style="width: 94.2%"></div>
+<div class="bg-primary-container rounded-full" style="width: 94.3%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Model Architecture & Training Summary Panel -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between pb-2.5">
+<h2 class="text-sm font-headline font-bold text-on-surface">Model Architecture & Hyperparameters</h2>
+<span class="material-symbols-outlined text-[18px] text-outline">tune</span>
+</div>
+<div class="space-y-2 text-xs font-label">
+<div class="flex items-start justify-between py-1 bg-surface-container-low/40 px-2 rounded">
+<span class="text-outline text-[11px]">Architecture</span>
+<span class="text-right font-medium text-on-surface font-mono text-[11px]">1D-CNN Depthwise Sep + Global AvgPool</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low/40 px-2 rounded">
+<span class="text-outline text-[11px]">Total Parameters</span>
+<span class="font-mono text-[11px] font-semibold text-secondary">18,420 params (INT8 quantized)</span>
+</div>
+<div class="flex items-start justify-between py-1 bg-surface-container-low/40 px-2 rounded">
+<span class="text-outline text-[11px]">Input Window</span>
+<span class="text-right font-mono text-[11px] text-on-surface">128 samples x 6 channels (1.28s @ 100Hz)</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low/40 px-2 rounded">
+<span class="text-outline text-[11px]">Quantization</span>
+<span class="font-mono text-[11px] text-on-surface">INT8 Symmetric (Weights/Activation ReLU6)</span>
+</div>
+<div class="flex items-start justify-between py-1 bg-surface-container-low/40 px-2 rounded">
+<span class="text-outline text-[11px]">Training Corpus</span>
+<span class="text-right font-mono text-[11px] text-on-surface truncate max-w-[210px]">Caltrans Bay Area Corridor v4.1 (142k)</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low/40 px-2 rounded">
+<span class="text-outline text-[11px]">Objective Function</span>
+<span class="font-mono text-[11px] text-on-surface">Categorical CE + Focal Loss (γ=2.0)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: INFERENCE ANALYSIS (TOGGLED VIEW) -->
+<div class="tab-view hidden flex flex-col gap-5" id="tab-inference-panel">
+<!-- Top 3 Sub-Analytics Panels -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- 1. Class Distribution Pie / Breakdown -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-headline font-bold text-on-surface">Prediction Class Distribution</span>
+<span class="text-[10px] font-mono text-outline">Real-time Fleets</span>
+</div>
+<div class="flex items-center gap-4 py-2">
+<!-- Inline Donut SVG Chart -->
+<svg class="w-24 h-24 shrink-0" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<!-- Normal 68% -->
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="68, 100" stroke-width="3.5"></path>
+<!-- Pothole 14% -->
+<path class="text-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="14, 100" stroke-dashoffset="-68" stroke-width="3.5"></path>
+<!-- Speed Breaker 9% -->
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="9, 100" stroke-dashoffset="-82" stroke-width="3.5"></path>
+</svg>
+<div class="space-y-1 text-[11px] font-label w-full">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-primary"></span>Normal</span>
+<span class="font-mono font-semibold">68%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-tertiary-container"></span>Pothole</span>
+<span class="font-mono font-semibold text-tertiary-container">14%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-secondary"></span>Speed Breaker</span>
+<span class="font-mono font-semibold">9%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-surface-container-high"></span>Rough Road</span>
+<span class="font-mono font-semibold">9%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Confidence Score Histogram -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-headline font-bold text-on-surface">Confidence Score Histogram</span>
+<span class="text-[10px] font-mono text-outline">Mean: 93.4%</span>
+</div>
+<div class="space-y-2 py-1">
+<div>
+<div class="flex justify-between text-[11px] font-label mb-1">
+<span>> 90% Confidence (High Acuity)</span>
+<span class="font-mono font-bold text-secondary">84.2%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 84.2%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-label mb-1">
+<span>80% - 90% Confidence (Nominal)</span>
+<span class="font-mono font-bold text-on-surface">12.1%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 12.1%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-label mb-1">
+<span>< 80% (Filtered / Flagged)</span>
+<span class="font-mono font-bold text-error">3.7%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-error-container h-full rounded-full" style="width: 3.7%"></div>
+</div>
+</div>
+</div>
+<span class="text-[10px] text-outline font-label pt-2">Threshold floor set at 75% for telemetry cloud dispatch.</span>
+</div>
+<!-- 3. Latency Benchmark Comparison -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-headline font-bold text-on-surface">Inference Latency Profile</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container text-secondary">3.1x Faster</span>
+</div>
+<div class="space-y-3 py-1">
+<div>
+<div class="flex justify-between text-[11px] font-label mb-1">
+<span class="font-semibold text-on-surface">INT8 Edge Quantized (Active)</span>
+<span class="font-mono font-bold text-secondary">4.12 ms</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 32%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-label mb-1">
+<span class="text-outline">FP32 Unquantized Baseline</span>
+<span class="font-mono font-medium text-outline">12.80 ms</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-surface-dim h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 text-[10px] font-mono text-outline">
+<span>Target Budget: <10.0ms</span>
+<span class="text-secondary font-bold">Margin: +58.8%</span>
+</div>
+</div>
+</div>
+<!-- Recent Edge Prediction Log Table -->
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between pb-3">
+<div>
+<h2 class="text-sm font-headline font-bold text-on-surface">Real-Time Validation Log Stream</h2>
+<span class="text-[11px] text-outline font-body">Latest inference samples captured across edge fleet telemetry</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label text-outline uppercase">Live Stream</span>
+<span class="flex h-2 w-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs font-label">
+<thead>
+<tr class="bg-surface-container-low text-[10px] uppercase font-bold text-outline">
+<th class="py-2.5 px-3 rounded-l">Timestamp (UTC)</th>
+<th class="py-2.5 px-3">Edge Node ID</th>
+<th class="py-2.5 px-3">Class Detected</th>
+<th class="py-2.5 px-3">Confidence</th>
+<th class="py-2.5 px-3">Inference Time</th>
+<th class="py-2.5 px-3">Ground Truth</th>
+<th class="py-2.5 px-3 rounded-r text-right">Validation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-mono text-[11px]">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2 px-3 text-outline">14:32:08.412</td>
+<td class="py-2 px-3 font-semibold text-on-surface">Unit-ESP32-A4</td>
+<td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-error-container text-on-error-container">Pothole (Crit)</span></td>
+<td class="py-2 px-3 text-tertiary-container font-bold">98.6%</td>
+<td class="py-2 px-3 text-outline">4.18 ms</td>
+<td class="py-2 px-3 text-on-surface">Pothole</td>
+<td class="py-2 px-3 text-right text-secondary font-bold">MATCH (TP)</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2 px-3 text-outline">14:32:07.129</td>
+<td class="py-2 px-3 font-semibold text-on-surface">Unit-ESP32-B2</td>
+<td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-label font-semibold bg-surface-container text-on-surface">Normal Road</span></td>
+<td class="py-2 px-3 text-on-surface">99.1%</td>
+<td class="py-2 px-3 text-outline">3.98 ms</td>
+<td class="py-2 px-3 text-on-surface">Normal Road</td>
+<td class="py-2 px-3 text-right text-secondary font-bold">MATCH (TP)</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2 px-3 text-outline">14:31:59.840</td>
+<td class="py-2 px-3 font-semibold text-on-surface">Unit-ESP32-A1</td>
+<td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-label font-semibold bg-secondary-fixed text-on-secondary-fixed">Speed Breaker</span></td>
+<td class="py-2 px-3 text-secondary font-bold">95.4%</td>
+<td class="py-2 px-3 text-outline">4.22 ms</td>
+<td class="py-2 px-3 text-on-surface">Speed Breaker</td>
+<td class="py-2 px-3 text-right text-secondary font-bold">MATCH (TP)</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2 px-3 text-outline">14:31:52.018</td>
+<td class="py-2 px-3 font-semibold text-on-surface">Unit-ESP32-C7</td>
+<td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-label font-semibold bg-surface-container text-on-surface">Rough Road</span></td>
+<td class="py-2 px-3 text-on-surface">88.2%</td>
+<td class="py-2 px-3 text-outline">4.06 ms</td>
+<td class="py-2 px-3 text-on-surface">Rough Road</td>
+<td class="py-2 px-3 text-right text-secondary font-bold">MATCH (TP)</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2 px-3 text-outline">14:31:45.310</td>
+<td class="py-2 px-3 font-semibold text-on-surface">Unit-ESP32-A4</td>
+<td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-error-container text-on-error-container">Pothole (Crit)</span></td>
+<td class="py-2 px-3 text-tertiary-container font-bold">97.8%</td>
+<td class="py-2 px-3 text-outline">4.14 ms</td>
+<td class="py-2 px-3 text-on-surface">Pothole</td>
+<td class="py-2 px-3 text-right text-secondary font-bold">MATCH (TP)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- TAB 3: EDGE DIAGNOSTICS (TOGGLED VIEW) -->
+<div class="tab-view hidden flex flex-col gap-5" id="tab-edge-panel">
+<!-- ESP32 Hardware Telemetry & Utilization -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3.5">
+<div class="p-3.5 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">Processor Architecture</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-1 block">Xtensa LX7 Dual-Core</span>
+<span class="text-[11px] font-mono text-secondary mt-0.5 block">240 MHz Nominal Clock</span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">CPU Load @ 100Hz Loop</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-xl font-headline font-bold text-on-surface tabular-nums">42.4%</span>
+<span class="text-[10px] font-mono text-secondary">Nominal</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 42.4%"></div>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">SRAM Consumption</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-xl font-headline font-bold text-on-surface tabular-nums">184.2 KB</span>
+<span class="text-[10px] font-mono text-outline">/ 520 KB (35.4%)</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 35.4%"></div>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline block">Flash Flash ROM (Model Arena)</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-xl font-headline font-bold text-on-surface tabular-nums">42.4 KB</span>
+<span class="text-[10px] font-mono text-secondary">1.03% Partition</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 1.03%"></div>
+</div>
+</div>
+</div>
+<!-- Execution Time Waterfall & Pipeline Breakdown -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-8 p-4 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between pb-3">
+<div>
+<h2 class="text-sm font-headline font-bold text-on-surface">Execution Time Waterfall & Pipeline Latency</h2>
+<span class="text-[11px] text-outline font-body">Breakdown per 128-sample sliding window inference cycle (Total = 4.24ms)</span>
+</div>
+<span class="text-xs font-mono font-bold text-secondary bg-surface-container-low px-2 py-1 rounded">4.24 ms Loop</span>
+</div>
+<!-- Waterfall Steps Bar Graphic -->
+<div class="space-y-2.5 pt-2">
+<!-- Step 1 -->
+<div>
+<div class="flex justify-between text-xs font-label mb-1">
+<span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-outline"></span>I2C FIFO Harvest (6 DoF IMU)</span>
+<span class="font-mono text-[11px] text-on-surface">0.40 ms (9.4%)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 9.4%"></div>
+</div>
+</div>
+<!-- Step 2 -->
+<div>
+<div class="flex justify-between text-xs font-label mb-1">
+<span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-secondary-container"></span>Butterworth Low-pass Filter (20Hz Cutoff)</span>
+<span class="font-mono text-[11px] text-on-surface">0.82 ms (19.3%)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 19.3%"></div>
+</div>
+</div>
+<!-- Step 3 -->
+<div>
+<div class="flex justify-between text-xs font-label mb-1">
+<span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-secondary"></span>Feature Extract (Z-score Normalization)</span>
+<span class="font-mono text-[11px] text-on-surface">0.56 ms (13.2%)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 13.2%"></div>
+</div>
+</div>
+<!-- Step 4 -->
+<div>
+<div class="flex justify-between text-xs font-label mb-1">
+<span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-primary font-bold"></span>1D-CNN Depthwise Separable Conv (INT8)</span>
+<span class="font-mono text-[11px] font-bold text-primary">2.34 ms (55.2%)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 55.2%"></div>
+</div>
+</div>
+<!-- Step 5 -->
+<div>
+<div class="flex justify-between text-xs font-label mb-1">
+<span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-primary-container"></span>Softmax Probability & Threshold Verification</span>
+<span class="font-mono text-[11px] text-on-surface">0.12 ms (2.9%)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 2.9%"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-[11px] font-mono text-outline border-t border-surface-container-low">
+<span>Max Available Window per loop: 10.00 ms (100 Hz)</span>
+<span class="text-secondary font-bold">Headroom: 5.76 ms (57.6% Idle)</span>
+</div>
+</div>
+<!-- Telemetry Hardware Status Stack -->
+<div class="lg:col-span-4 p-4 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<h2 class="text-sm font-headline font-bold text-on-surface mb-2">Sensor & Firmware Integrity</h2>
+<div class="space-y-2.5 text-xs font-label pt-1">
+<div class="p-2 rounded bg-surface-container-low/60 flex items-center justify-between">
+<span class="text-outline">Sensor Jitter</span>
+<span class="font-mono text-secondary font-bold">0.02 ms (Locked 100Hz)</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low/60 flex items-center justify-between">
+<span class="text-outline">Firmware Stack</span>
+<span class="font-mono text-on-surface font-medium">ESP-IDF v5.1.2</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low/60 flex items-center justify-between">
+<span class="text-outline">Inference Engine</span>
+<span class="font-mono text-on-surface font-medium">TFLite-Micro v1.4</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low/60 flex items-center justify-between">
+<span class="text-outline">Watchdog Timer</span>
+<span class="font-mono text-secondary font-bold">Nominal (0 reboots)</span>
+</div>
+</div>
+</div>
+<div class="mt-4 p-2.5 rounded bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span class="text-[11px] font-label text-on-surface">Edge runtime passed all functional INT8 precision bounds.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Interactive Tab Switching Logic
+  const tabPills = document.querySelectorAll('.tab-pill');
+  const perfPanel = document.getElementById('tab-perf-panel');
+  const inferencePanel = document.getElementById('tab-inference-panel');
+  const edgePanel = document.getElementById('tab-edge-panel');
+
+  const panels = {
+    perf: perfPanel,
+    inference: inferencePanel,
+    edge: edgePanel
+  };
+
+  tabPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const target = pill.getAttribute('data-tab');
+
+      // Update button classes
+      tabPills.forEach(p => {
+        p.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        p.classList.add('text-on-surface-variant');
+        const badge = p.querySelector('span.bg-primary');
+        if (badge) badge.remove();
+      });
+
+      pill.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      pill.classList.remove('text-on-surface-variant');
+
+      // Add active pill indicator
+      const activeBadge = document.createElement('span');
+      activeBadge.className = 'px-1.5 py-0.2 rounded text-[10px] bg-primary text-on-primary';
+      activeBadge.textContent = 'Active';
+      pill.appendChild(activeBadge);
+
+      // Hide all views & display target
+      Object.keys(panels).forEach(k => {
+        panels[k].classList.add('hidden');
+      });
+      if (panels[target]) {
+        panels[target].classList.remove('hidden');
+      }
+    });
+  });
+
+  // Micro-interaction: Run Edge Benchmark Simulation
+  const benchBtn = document.getElementById('run-benchmark-btn');
+  const benchSpinner = document.getElementById('bench-spinner');
+  const benchIcon = document.getElementById('bench-icon');
+  const benchLabel = document.getElementById('bench-label');
+
+  if (benchBtn) {
+    benchBtn.addEventListener('click', () => {
+      benchSpinner.classList.remove('hidden');
+      benchIcon.classList.add('hidden');
+      benchLabel.textContent = 'Running (1,000 iters)...';
+      benchBtn.disabled = true;
+
+      setTimeout(() => {
+        benchSpinner.classList.add('hidden');
+        benchIcon.classList.remove('hidden');
+        benchLabel.textContent = 'Benchmark: 4.12ms (Pass)';
+        benchBtn.disabled = false;
+
+        setTimeout(() => {
+          benchLabel.textContent = 'Run Edge Benchmark';
+        }, 3000);
+      }, 1200);
+    });
+  }
+</script></main></div></body></html>
